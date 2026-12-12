@@ -17,6 +17,11 @@ export const setDefaultAudioContext = () => {
 };
 
 export const setAudioContext = (context) => {
+  if (context === audioContext) {
+    // already using that context
+    // skip to avoid closing it below..
+    return audioContext;
+  }
   // Existing nodes in the node pool contain references to the previous AudioContext,
   // so all the nodes in the pool must be cleared when we set a new AudioContext.
   clearNodePool();

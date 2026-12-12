@@ -7,7 +7,6 @@ This program is free software: you can redistribute it and/or modify it under th
 import { pure } from '../atoms.mjs';
 import {
   _mod,
-  flatten,
   freqToMidi,
   getFrequency,
   getPlayableNoteValue,
@@ -205,16 +204,6 @@ describe('rotate', () => {
     expect(rotate([0, 1, 2, 3], 3)).toStrictEqual([3, 0, 1, 2]);
     expect(rotate([0], 3)).toStrictEqual([0]);
     expect(rotate([], 3)).toStrictEqual([]);
-  });
-});
-
-describe('flatten', () => {
-  it('should flatten array by one level', () => {
-    expect(flatten([0, 1, 2, 3])).toStrictEqual([0, 1, 2, 3]);
-    expect(flatten([0, 1, [2, 3]])).toStrictEqual([0, 1, 2, 3]);
-    expect(flatten([0, [1, [2, 3]]])).toStrictEqual([0, 1, [2, 3]]);
-    expect(flatten([0])).toStrictEqual([0]);
-    expect(flatten([])).toStrictEqual([]);
   });
 });
 

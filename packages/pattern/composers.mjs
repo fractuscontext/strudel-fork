@@ -7,7 +7,7 @@ This program is free software: you can redistribute it and/or modify it under th
 import Fraction, { lcm } from './fraction.mjs';
 import { Pattern } from './pattern.mjs';
 import { reify, silence, pure } from './atoms.mjs';
-import { _mod, flatten, curry } from './util.mjs';
+import { _mod, curry } from './util.mjs';
 import { errorLogger } from './logger.mjs';
 
 /**
@@ -33,8 +33,8 @@ export function stack(...pats) {
   // Array test here is to avoid infinite recursions..
   pats = pats.map((pat) => (Array.isArray(pat) ? sequence(...pat) : reify(pat)));
   const query = (state) =>
-    flatten(
-      pats.map((pat) => {
+    pats
+      .map((pat) => {
         if (state.controls.propagateExceptions) {
           // In tests, we want exceptions to propagate to actually catch problems
           // and to see the proper stack trace in the test result.
@@ -49,8 +49,8 @@ export function stack(...pats) {
             return [];
           }
         }
-      }),
-    );
+      })
+      .flat();
   const result = new Pattern(query);
   result._steps = lcm(...pats.map((pat) => pat._steps));
   return result;

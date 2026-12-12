@@ -15,7 +15,7 @@ import { register } from './register.mjs';
 import { timeCat } from './stepwise.mjs';
 import { _morph } from './time-structure.mjs';
 import { fastcat } from './composers.mjs';
-import { rotate, flatten, splitAt, zipWith } from './util.mjs';
+import { rotate, splitAt, zipWith } from './util.mjs';
 import Fraction from './fraction.mjs';
 
 const left = function (n, x) {
@@ -51,7 +51,7 @@ export const bjorklund = function (ons, steps) {
   const ones = Array(absOns).fill([1]);
   const zeros = Array(offs).fill([0]);
   const result = _bjorklund([absOns, offs], [ones, zeros]);
-  const pattern = flatten(result[1][0]).concat(flatten(result[1][1]));
+  const pattern = result[1][0].flat().concat(result[1][1].flat());
   return inverted ? pattern.map((x) => 1 - x) : pattern;
 };
 

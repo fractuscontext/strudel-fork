@@ -1,7 +1,6 @@
 {
   "/packages/codemirror/html.mjs": [
-    "html",
-    "h"
+    "html"
   ],
   "/packages/codemirror/autocomplete.mjs": [
     "Autocomplete",
@@ -28,6 +27,7 @@
     "isPatternHighlightingEnabled"
   ],
   "/packages/codemirror/keybindings.mjs": [
+    "editorActions",
     "keybindings"
   ],
   "/packages/codemirror/slider.mjs": [
@@ -192,177 +192,7 @@
     "parseBooleans"
   ],
   "/packages/codemirror/index.mjs": [],
-  "/packages/core/logger.mjs": [
-    "logKey",
-    "errorLogger",
-    "logger"
-  ],
-  "/packages/core/util.mjs": [
-    "isNoteWithOctave",
-    "isNote",
-    "tokenizeNote",
-    "getAccidentalsOffset",
-    "noteToMidi",
-    "midiToFreq",
-    "freqToMidi",
-    "valueToMidi",
-    "getEventOffsetMs",
-    "_mod",
-    "averageArray",
-    "nanFallback",
-    "getSoundIndex",
-    "getPlayableNoteValue",
-    "getFreq",
-    "rotate",
-    "pipe",
-    "compose",
-    "flatten",
-    "id",
-    "constant",
-    "listRange",
-    "curry",
-    "parseNumeral",
-    "mapArgs",
-    "numeralArgs",
-    "parseFractional",
-    "fractionalArgs",
-    "splitAt",
-    "zipWith",
-    "pairs",
-    "clamp",
-    "sol2note",
-    "uniq",
-    "uniqsort",
-    "uniqsortr",
-    "unicodeToBase64",
-    "base64ToUnicode",
-    "code2hash",
-    "hash2code",
-    "objectMap",
-    "cycleToSeconds",
-    "ClockCollator",
-    "getPerformanceTimeSeconds",
-    "keyAlias",
-    "getCurrentKeyboardState",
-    "stringifyValues"
-  ],
-  "/packages/core/fraction.mjs": [
-    "gcd",
-    "lcm",
-    "isFraction"
-  ],
-  "/packages/core/timespan.mjs": [
-    "TimeSpan"
-  ],
-  "/packages/core/hap.mjs": [
-    "Hap"
-  ],
-  "/packages/core/state.mjs": [
-    "State"
-  ],
-  "/packages/core/value.mjs": [
-    "unionWithObj",
-    "valued",
-    "Value",
-    "map"
-  ],
-  "/packages/core/drawLine.mjs": [],
-  "/packages/core/evaluate.mjs": [
-    "strudelScope",
-    "evalScope",
-    "evaluate"
-  ],
-  "/packages/core/schedulerState.mjs": [
-    "setTime",
-    "setClockTime",
-    "setCpsFunc",
-    "setPattern",
-    "getPattern",
-    "setScheduleFunc",
-    "getScheduleFunc",
-    "setIsStarted",
-    "getIsStarted"
-  ],
-  "/packages/core/pattern.mjs": [
-    "setStringParser",
-    "polyrhythm",
-    "pr",
-    "pm",
-    "nothing",
-    "isPattern",
-    "reify",
-    "stackCentre",
-    "stackBy",
-    "fastcat",
-    "bind",
-    "innerBind",
-    "outerBind",
-    "squeezeBind",
-    "stepBind",
-    "polyBind",
-    "keepif",
-    "func",
-    "log2",
-    "compressSpan",
-    "compressspan",
-    "fastgap",
-    "focusSpan",
-    "focusspan",
-    "sparsity",
-    "zoomArc",
-    "zoomarc",
-    "cyclestruct",
-    "cycleStruct",
-    "seg",
-    "inv",
-    "juxby",
-    "juxflipby",
-    "fluxBy",
-    "fluxby",
-    "flux",
-    "echowith",
-    "stutWith",
-    "stutwith",
-    "applyN",
-    "iterback",
-    "slowchunk",
-    "slowChunk",
-    "chunkback",
-    "fastchunk",
-    "chunkinto",
-    "chunkbackinto",
-    "bypass",
-    "rib",
-    "_retime",
-    "_slices",
-    "_fitslice",
-    "_match",
-    "_polymeterListSteps",
-    "shrinklist",
-    "growlist",
-    "timeCat",
-    "s_cat",
-    "s_alt",
-    "s_polymeter",
-    "s_taper",
-    "s_taperlist",
-    "s_add",
-    "s_sub",
-    "s_expand",
-    "s_extend",
-    "s_contract",
-    "s_tour",
-    "s_zip",
-    "steps",
-    "loopat",
-    "loopatcps",
-    "_morph"
-  ],
   "/packages/core/controls.mjs": [
-    "createParam",
-    "isControlName",
-    "registerControl",
-    "registerMultiControl",
     "sound",
     "wavetablePosition",
     "wtatt",
@@ -511,6 +341,7 @@
     "phc",
     "phd",
     "phasdp",
+    "stackcut",
     "cutoff",
     "ctf",
     "lp",
@@ -632,67 +463,40 @@
     "zdelay",
     "zzfx",
     "colour",
-    "createParams",
     "ad",
     "ds",
     "ar",
     "midimap",
     "ctlNum",
     "polyTouch",
-    "getControlName",
     "FXrelease",
     "FXrel",
     "FXr",
-    "fxr"
-  ],
-  "/packages/core/euclid.mjs": [
-    "bjorklund",
-    "bjork",
-    "euclidrot",
-    "eish"
+    "fxr",
+    "juxby",
+    "juxflipby",
+    "fluxBy",
+    "fluxby",
+    "flux",
+    "loopat",
+    "loopatcps"
   ],
   "/packages/core/zyklus.mjs": [],
   "/packages/core/cyclist.mjs": [
     "Cyclist"
   ],
-  "/packages/core/impure.mjs": [
-    "reset_state",
-    "reset_timelines",
-    "timeline"
+  "/packages/core/neocyclist.mjs": [],
+  "/packages/core/evaluate.mjs": [
+    "evalScope"
   ],
-  "/packages/core/pick.mjs": [
-    "pickSqueeze",
-    "pickmodSqueeze"
-  ],
-  "/packages/core/neocyclist.mjs": [
-    "NeoCyclist"
-  ],
+  "/packages/core/schedulerState.mjs": [],
   "/packages/core/repl.mjs": [
-    "repl",
     "getSchedule"
-  ],
-  "/packages/core/signal.mjs": [
-    "steady",
-    "mouseY",
-    "mouseX",
-    "getRandsAtTime",
-    "randrun",
-    "_brandBy",
-    "_irand",
-    "__chooseWith",
-    "chooseIn",
-    "randcat",
-    "wrandcat",
-    "_keyDown",
-    "perCycle"
   ],
   "/packages/core/speak.mjs": [
     "speak"
   ],
-  "/packages/core/ui.mjs": [
-    "backgroundImage",
-    "cleanupUi"
-  ],
+  "/packages/core/ui.mjs": [],
   "/packages/core/index.mjs": [],
   "/packages/csound/index.mjs": [
     "loadCSound",
@@ -723,7 +527,6 @@
     "x",
     "y",
     "w",
-    "h",
     "angle",
     "r",
     "fill",
@@ -745,6 +548,7 @@
   ],
   "/packages/draw/spiral.mjs": [],
   "/packages/draw/pitchwheel.mjs": [],
+  "/packages/draw/print.mjs": [],
   "/packages/draw/index.mjs": [],
   "/packages/edo/edoscale.mjs": [
     "EdoScale"
@@ -778,8 +582,6 @@
     "getAudioContextCurrentTime"
   ],
   "/packages/superdough/logger.mjs": [
-    "errorLogger",
-    "logger",
     "setLogger"
   ],
   "/packages/superdough/noise.mjs": [
@@ -798,7 +600,6 @@
     "nanFallback",
     "_mod",
     "getSoundIndex",
-    "cycleToSeconds",
     "secondsToCycle",
     "getCommonSampleInfo",
     "getBaseURL"
@@ -841,22 +642,9 @@
   ],
   "/packages/midi/index.mjs": [],
   "/packages/mini/krill-parser.js": [],
-  "/packages/mini/mini.mjs": [
-    "patternifyAST",
-    "getLeafLocation",
-    "mini2ast",
-    "getLeaves",
-    "getLeafLocations",
-    "mini",
-    "m",
-    "h",
-    "minify",
-    "miniAllStrings"
-  ],
+  "/packages/mini/mini.mjs": [],
   "/packages/mini/index.mjs": [],
-  "/packages/repl/prebake.mjs": [
-    "prebake"
-  ],
+  "/packages/repl/prebake.mjs": [],
   "/packages/repl/repl-component.mjs": [],
   "/packages/repl/index.mjs": [],
   "/packages/soundfonts/gm.mjs": [],
@@ -922,6 +710,7 @@
     "setMultiChannelOrbits",
     "soundMap",
     "registerSound",
+    "registerChainEffect",
     "applyGainCurve",
     "getSound",
     "getAudioDevices",
@@ -1026,9 +815,8 @@
     "widgetTranspilerPlugins",
     "getWidgetID"
   ],
-  "/packages/transpiler/index.mjs": [
-    "evaluate"
-  ],
+  "/packages/transpiler/index.mjs": [],
+  "/packages/webaudio/util.mjs": [],
   "/packages/webaudio/webaudio.mjs": [
     "webaudioOutput",
     "renderPatternAudio",
@@ -1042,7 +830,6 @@
   "/packages/webaudio/index.mjs": [],
   "/packages/xen/tunejs.js": [],
   "/packages/xen/xen.mjs": [
-    "edo",
     "ftrans",
     "fTrans",
     "fTranspose"

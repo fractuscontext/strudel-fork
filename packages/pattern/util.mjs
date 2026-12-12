@@ -172,9 +172,6 @@ export const rotate = (arr, n) => arr.slice(n).concat(arr.slice(0, n));
 // Removes 'None' values from given list
 export const removeUndefineds = (xs) => xs.filter((x) => x != undefined);
 
-// flattens by one level
-export const flatten = (arr) => [].concat(...arr);
-
 export const id = (a) => a;
 export const constant = (a, b) => a;
 

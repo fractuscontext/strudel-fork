@@ -220,7 +220,7 @@ export function webaudioRepl(options = {}) {
   const audioContext = options.audioContext ?? getAudioContext();
   setAudioContext(audioContext);
   options = {
-    getTime: () => audioContext.currentTime,
+    getTime: () => getAudioContext().currentTime,
     onSchedule: webaudioOutput,
     ...options,
   };

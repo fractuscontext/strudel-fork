@@ -9,7 +9,7 @@ import Fraction, { lcm } from './fraction.mjs';
 import Hap from './hap.mjs';
 import State from './state.mjs';
 
-import { removeUndefineds, flatten, id, parseNumeral, stringifyValues } from './util.mjs';
+import { removeUndefineds, id, parseNumeral, stringifyValues } from './util.mjs';
 import drawLine from './drawLine.mjs';
 import { errorLogger, logger } from './logger.mjs';
 
@@ -130,9 +130,7 @@ export class Pattern {
           hap_val.combineContext(hap_func),
         );
       };
-      return flatten(
-        hap_funcs.map((hap_func) => removeUndefineds(hap_vals.map((hap_val) => apply(hap_func, hap_val)))),
-      );
+      return hap_funcs.map((hap_func) => removeUndefineds(hap_vals.map((hap_val) => apply(hap_func, hap_val)))).flat();
     };
     return new Pattern(query);
   }
@@ -250,7 +248,10 @@ export class Pattern {
           .query(state.setSpan(a.part))
           .map((b) => withWhole(a, b));
       };
-      return flatten(pat_val.query(state).map((a) => match(a)));
+      return pat_val
+        .query(state)
+        .map((a) => match(a))
+        .flat();
     };
     return new Pattern(query);
   }
@@ -367,7 +368,7 @@ export class Pattern {
         }
         return innerHaps.map((innerHap) => munge(outerHap, innerHap));
       }
-      const result = flatten(haps.map(flatHap));
+      const result = haps.map(flatHap).flat();
       // remove undefineds
       return result.filter((x) => x);
     }
@@ -431,7 +432,7 @@ export class Pattern {
   splitQueries() {
     const pat = this;
     const q = (state) => {
-      return flatten(state.span.spanCycles.map((subspan) => pat.query(state.setSpan(subspan))));
+      return state.span.spanCycles.map((subspan) => pat.query(state.setSpan(subspan))).flat();
     };
     return new Pattern(q);
   }

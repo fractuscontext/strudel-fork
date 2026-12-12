@@ -7,7 +7,7 @@ This program is free software: you can redistribute it and/or modify it under th
 import Fraction, { lcm } from './fraction.mjs';
 import TimeSpan from './timespan.mjs';
 import Hap from './hap.mjs';
-import { flatten, uniqsortr, pairs, removeUndefineds } from './util.mjs';
+import { uniqsortr, pairs, removeUndefineds } from './util.mjs';
 import { Pattern } from './pattern.mjs';
 import { reify, gap, silence, nothing } from './atoms.mjs';
 import { register } from './register.mjs';
@@ -57,7 +57,7 @@ export function _retime(timedHaps) {
 export function _slices(haps) {
   // slices evs = map (\s -> ((snd s - fst s), stack $ map value $ fit s evs))
   // $ pairs $ sort $ nubOrd $ 0:1:concatMap (\ev -> start (part ev):stop (part ev):[]) evs
-  const breakpoints = flatten(haps.map((hap) => [hap.part.begin, hap.part.end]));
+  const breakpoints = haps.map((hap) => [hap.part.begin, hap.part.end]).flat();
   const unique = uniqsortr([Fraction(0), Fraction(1), ...breakpoints]);
   const slicespans = pairs(unique);
   return slicespans.map((s) => [
