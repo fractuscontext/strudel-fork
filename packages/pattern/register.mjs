@@ -6,7 +6,6 @@ This program is free software: you can redistribute it and/or modify it under th
 
 import { isPattern, Pattern } from './pattern.mjs';
 import { reify } from './atoms.mjs';
-import { sequence } from './composers.mjs';
 import { curry } from './util.mjs';
 
 export const strudelScope = {};
