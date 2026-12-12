@@ -210,7 +210,7 @@ export const getLeafLocation = (code, leaf, globalOffset = 0) => {
  * @param {string} code
  * @param {number} start
  * @param {string} userCode
- * @returns {Pattern}
+ * @returns {*} AST
  */
 export const mini2ast = (code, start = 0, userCode = code) => {
   try {
