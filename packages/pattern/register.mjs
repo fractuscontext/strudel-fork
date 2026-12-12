@@ -93,8 +93,6 @@ export function register(name, func, patternify = true, preserveSteps = false, j
   }
 
   Pattern.prototype[name] = function (...args) {
-    // For methods that take a single argument (plus 'this'), allow
-    // multiple arguments but sequence them
     if (arity !== args.length + 1) {
       throw new Error(`.${name}() expects ${arity - 1} ${arity == 2 ? 'input' : 'inputs'} but got ${args.length}.`);
     }
