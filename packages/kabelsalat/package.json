@@ -1,0 +1,43 @@
+{
+  "name": "@strudel/kabelsalat",
+  "version": "1.3.0",
+  "description": "kabelsalat integration for superdough",
+  "main": "kabelsalat.mjs",
+  "type": "module",
+  "publishConfig": {
+    "main": "dist/kabelsalat.mjs"
+  },
+  "scripts": {
+    "build": "vite build",
+    "prepublishOnly": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://codeberg.org/uzu/strudel.git"
+  },
+  "keywords": [
+    "titdalcycles",
+    "strudel",
+    "pattern",
+    "livecoding",
+    "algorave"
+  ],
+  "author": "Felix Roos <flix91@gmail.com>",
+  "license": "AGPL-3.0-or-later",
+  "bugs": {
+    "url": "https://codeberg.org/uzu/strudel/issues"
+  },
+  "homepage": "https://codeberg.org/uzu/strudel#readme",
+  "dependencies": {
+    "@kabelsalat/lib": "^0.4.1",
+    "@kabelsalat/web": "^0.4.1",
+    "superdough": "workspace:*"
+  },
+  "devDependencies": {
+    "vite": "^6.4.6",
+    "vite-plugin-bundle-audioworklet": "workspace:*"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,118 @@
+---
+title: Time Modifiers
+layout: ../../layouts/MainLayout.astro
+---
+
+import { MiniRepl } from '../../docs/MiniRepl';
+import { JsDoc } from '../../docs/JsDoc';
+import { docs } from '../../jsDocsUtils.mjs';
+
+# Time Modifiers
+
+The following functions modify a pattern temporal structure in some way.
+Some of these have equivalent operators in the Mini Notation:
+
+| function               | mini         |
+| ---------------------- | ------------ |
+| `"x".slow(2)`          | `"x/2"`      |
+| `"x".fast(2)`          | `"x*2"`      |
+| `"x".euclid(3,8)`      | `"x(3,8)"`   |
+| `"x".euclidRot(3,8,1)` | `"x(3,8,1)"` |
+
+## slow
+
+<JsDoc client:idle entity={docs['Pattern#slow']} h={0} />
+
+## fast
+
+<JsDoc client:idle entity={docs['Pattern#fast']} h={0} />
+
+## early
+
+<JsDoc client:idle entity={docs['Pattern#early']} h={0} />
+
+## late
+
+<JsDoc client:idle entity={docs['Pattern#late']} h={0} />
+
+## clip / legato
+
+<JsDoc client:idle entity={docs['Pattern#clip']} h={0} />
+
+## euclid
+
+<JsDoc client:idle entity={docs['Pattern#euclid']} h={0} />
+
+### euclidRot
+
+<JsDoc client:idle entity={docs['Pattern#euclidRot']} h={0} />
+
+### euclidLegato
+
+<JsDoc client:idle entity={docs['Pattern#euclidLegato']} h={0} />
+
+## rev
+
+<JsDoc client:idle entity={docs['Pattern#rev']} h={0} />
+
+## palindrome
+
+<JsDoc client:idle entity={docs['Pattern#palindrome']} h={0} />
+
+## iter
+
+<JsDoc client:idle entity={docs['Pattern#iter']} h={0} />
+
+### iterBack
+
+<JsDoc client:idle entity={docs['Pattern#iterBack']} h={0} />
+
+## ply
+
+<JsDoc client:idle entity={docs['Pattern#ply']} h={0} />
+
+## segment
+
+<JsDoc client:idle entity={docs['Pattern#segment']} h={0} />
+
+## compress
+
+<JsDoc client:idle entity={docs['Pattern#compress']} h={0} />
+
+## zoom
+
+<JsDoc client:idle entity={docs['Pattern#zoom']} h={0} />
+
+## linger
+
+<JsDoc client:idle entity={docs['Pattern#linger']} h={0} />
+
+## fastGap
+
+<JsDoc client:idle entity={docs['Pattern#fastGap']} h={0} />
+
+## inside
+
+<JsDoc client:idle entity={docs['Pattern#inside']} h={0} />
+
+## outside
+
+<JsDoc client:idle entity={docs['Pattern#outside']} h={0} />
+
+## cpm
+
+<JsDoc client:idle entity={docs['Pattern#cpm']} h={0} />
+
+## ribbon
+
+<JsDoc client:idle entity={docs['Pattern#ribbon']} h={0} />
+
+## swingBy
+
+<JsDoc client:idle entity={docs['Pattern#swingBy']} h={0} />
+
+## swing
+
+<JsDoc client:idle entity={docs['Pattern#swing']} h={0} />
+
+Apart from modifying time, there are ways to [Control Parameters](/functions/value-modifiers/).

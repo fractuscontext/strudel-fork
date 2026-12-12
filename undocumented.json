@@ -1,0 +1,840 @@
+{
+  "/packages/codemirror/html.mjs": [
+    "html"
+  ],
+  "/packages/codemirror/autocomplete.mjs": [
+    "Autocomplete",
+    "getSynonymDoc",
+    "strudelAutocomplete",
+    "isAutoCompletionEnabled"
+  ],
+  "/packages/codemirror/basicSetup.mjs": [
+    "basicSetup",
+    "minimalSetup"
+  ],
+  "/packages/codemirror/flash.mjs": [
+    "setFlash",
+    "flashField",
+    "flash",
+    "isFlashEnabled"
+  ],
+  "/packages/codemirror/highlight.mjs": [
+    "setMiniLocations",
+    "showMiniLocations",
+    "updateMiniLocations",
+    "highlightMiniLocations",
+    "highlightExtension",
+    "isPatternHighlightingEnabled"
+  ],
+  "/packages/codemirror/keybindings.mjs": [
+    "editorActions",
+    "keybindings"
+  ],
+  "/packages/codemirror/slider.mjs": [
+    "sliderValues",
+    "SliderWidget",
+    "setSliderWidgets",
+    "updateSliderWidgets",
+    "sliderPlugin",
+    "sliderWithID"
+  ],
+  "/packages/codemirror/themes/theme-helper.mjs": [
+    "createTheme"
+  ],
+  "/packages/codemirror/themes/strudel-theme.mjs": [
+    "settings"
+  ],
+  "/packages/codemirror/themes/bluescreen.mjs": [
+    "settings"
+  ],
+  "/packages/codemirror/themes/blackscreen.mjs": [
+    "settings"
+  ],
+  "/packages/codemirror/themes/whitescreen.mjs": [
+    "settings"
+  ],
+  "/packages/codemirror/themes/teletext.mjs": [
+    "settings"
+  ],
+  "/packages/codemirror/themes/algoboy.mjs": [
+    "settings"
+  ],
+  "/packages/codemirror/themes/CutiePi.mjs": [
+    "settings"
+  ],
+  "/packages/codemirror/themes/sonic-pink.mjs": [
+    "settings"
+  ],
+  "/packages/codemirror/themes/red-text.mjs": [
+    "settings"
+  ],
+  "/packages/codemirror/themes/green-text.mjs": [
+    "settings"
+  ],
+  "/packages/codemirror/themes/archBtw.mjs": [
+    "settings"
+  ],
+  "/packages/codemirror/themes/fruitDaw.mjs": [
+    "settings"
+  ],
+  "/packages/codemirror/themes/bluescreenlight.mjs": [
+    "settings"
+  ],
+  "/packages/codemirror/themes/androidstudio.mjs": [
+    "settings"
+  ],
+  "/packages/codemirror/themes/atomone.mjs": [
+    "settings"
+  ],
+  "/packages/codemirror/themes/aura.mjs": [
+    "settings"
+  ],
+  "/packages/codemirror/themes/darcula.mjs": [
+    "settings"
+  ],
+  "/packages/codemirror/themes/dracula.mjs": [
+    "settings"
+  ],
+  "/packages/codemirror/themes/duotoneDark.mjs": [
+    "settings"
+  ],
+  "/packages/codemirror/themes/eclipse.mjs": [
+    "settings"
+  ],
+  "/packages/codemirror/themes/githubDark.mjs": [
+    "settings"
+  ],
+  "/packages/codemirror/themes/githubLight.mjs": [
+    "settings"
+  ],
+  "/packages/codemirror/themes/gruvboxDark.mjs": [
+    "settings"
+  ],
+  "/packages/codemirror/themes/gruvboxLight.mjs": [
+    "settings"
+  ],
+  "/packages/codemirror/themes/materialDark.mjs": [
+    "settings"
+  ],
+  "/packages/codemirror/themes/materialLight.mjs": [
+    "settings"
+  ],
+  "/packages/codemirror/themes/nord.mjs": [
+    "settings"
+  ],
+  "/packages/codemirror/themes/monokai.mjs": [
+    "settings"
+  ],
+  "/packages/codemirror/themes/solarizedDark.mjs": [
+    "settings"
+  ],
+  "/packages/codemirror/themes/solarizedLight.mjs": [
+    "settings"
+  ],
+  "/packages/codemirror/themes/sublime.mjs": [
+    "settings"
+  ],
+  "/packages/codemirror/themes/tokyoNight.mjs": [
+    "settings"
+  ],
+  "/packages/codemirror/themes/tokioNightStorm.mjs": [
+    "settings"
+  ],
+  "/packages/codemirror/themes/tokyoNightDay.mjs": [
+    "settings"
+  ],
+  "/packages/codemirror/themes/vscodeDark.mjs": [
+    "settings"
+  ],
+  "/packages/codemirror/themes/vscodeLight.mjs": [
+    "settings"
+  ],
+  "/packages/codemirror/themes/xcodeLight.mjs": [
+    "settings"
+  ],
+  "/packages/codemirror/themes/bbedit.mjs": [
+    "settings"
+  ],
+  "/packages/codemirror/themes/noctisLilac.mjs": [
+    "settings"
+  ],
+  "/packages/codemirror/themes.mjs": [
+    "themes",
+    "settings",
+    "themeColors",
+    "theme",
+    "injectStyle",
+    "initTheme",
+    "activateTheme"
+  ],
+  "/packages/codemirror/tooltip.mjs": [
+    "strudelTooltip",
+    "isTooltipEnabled"
+  ],
+  "/packages/codemirror/widget.mjs": [
+    "addWidget",
+    "updateWidgets",
+    "setWidget",
+    "BlockWidget",
+    "widgetPlugin",
+    "registerWidget"
+  ],
+  "/packages/codemirror/labelJump.mjs": [
+    "jumpToCharacter"
+  ],
+  "/packages/codemirror/codemirror.mjs": [
+    "extensions",
+    "compartments",
+    "defaultSettings",
+    "codemirrorSettings",
+    "initEditor",
+    "StrudelMirror",
+    "parseBooleans"
+  ],
+  "/packages/codemirror/index.mjs": [],
+  "/packages/core/controls.mjs": [
+    "sound",
+    "wavetablePosition",
+    "wtatt",
+    "wtdec",
+    "wtsus",
+    "wtrel",
+    "wavetableWarp",
+    "warpatt",
+    "warpdec",
+    "warpsus",
+    "warprel",
+    "wavetableWarpMode",
+    "wavetablePhaseRand",
+    "src",
+    "vel",
+    "fmh1",
+    "fmh2",
+    "fmh3",
+    "fmh4",
+    "fmh5",
+    "fmh6",
+    "fmh7",
+    "fmh8",
+    "fmi",
+    "fmi1",
+    "fmi2",
+    "fmi3",
+    "fmi4",
+    "fmi5",
+    "fmi6",
+    "fmi7",
+    "fmi8",
+    "fm1",
+    "fm2",
+    "fm3",
+    "fm4",
+    "fm5",
+    "fm6",
+    "fm7",
+    "fm8",
+    "fmenv1",
+    "fmenv2",
+    "fmenv3",
+    "fmenv4",
+    "fmenv5",
+    "fmenv6",
+    "fmenv7",
+    "fmenv8",
+    "fme",
+    "fmattack1",
+    "fmattack2",
+    "fmattack3",
+    "fmattack4",
+    "fmattack5",
+    "fmattack6",
+    "fmattack7",
+    "fmattack8",
+    "fmatt",
+    "fmatt1",
+    "fmatt2",
+    "fmatt3",
+    "fmatt4",
+    "fmatt5",
+    "fmatt6",
+    "fmatt7",
+    "fmatt8",
+    "fmwave1",
+    "fmwave2",
+    "fmwave3",
+    "fmwave4",
+    "fmwave5",
+    "fmwave6",
+    "fmwave7",
+    "fmwave8",
+    "fmdecay1",
+    "fmdecay2",
+    "fmdecay3",
+    "fmdecay4",
+    "fmdecay5",
+    "fmdecay6",
+    "fmdecay7",
+    "fmdecay8",
+    "fmdec",
+    "fmdec1",
+    "fmdec2",
+    "fmdec3",
+    "fmdec4",
+    "fmdec5",
+    "fmdec6",
+    "fmdec7",
+    "fmdec8",
+    "fmsustain1",
+    "fmsustain2",
+    "fmsustain3",
+    "fmsustain4",
+    "fmsustain5",
+    "fmsustain6",
+    "fmsustain7",
+    "fmsustain8",
+    "fmsus",
+    "fmsus1",
+    "fmsus2",
+    "fmsus3",
+    "fmsus4",
+    "fmsus5",
+    "fmsus6",
+    "fmsus7",
+    "fmsus8",
+    "fmrelease1",
+    "fmrelease2",
+    "fmrelease3",
+    "fmrelease4",
+    "fmrelease5",
+    "fmrelease6",
+    "fmrelease7",
+    "fmrelease8",
+    "fmrel",
+    "fmrel1",
+    "fmrel2",
+    "fmrel3",
+    "fmrel4",
+    "fmrel5",
+    "fmrel6",
+    "fmrel7",
+    "fmrel8",
+    "analyze",
+    "fft",
+    "att",
+    "dec",
+    "sus",
+    "rel",
+    "hold",
+    "bandf",
+    "bp",
+    "bandq",
+    "loopb",
+    "loope",
+    "trem",
+    "duck",
+    "bbexpr",
+    "bbst",
+    "ch",
+    "phaserrate",
+    "ph",
+    "phs",
+    "phc",
+    "phd",
+    "phasdp",
+    "stackcut",
+    "cutoff",
+    "ctf",
+    "lp",
+    "lpe",
+    "hpe",
+    "bpe",
+    "lpa",
+    "hpa",
+    "bpa",
+    "lpd",
+    "hpd",
+    "bpd",
+    "lps",
+    "hps",
+    "bps",
+    "lpr",
+    "hpr",
+    "bpr",
+    "lpdepthfreq",
+    "bpdepthfreq",
+    "hpdepthfreq",
+    "vibrato",
+    "v",
+    "vmod",
+    "hcutoff",
+    "hp",
+    "hresonance",
+    "resonance",
+    "delayfb",
+    "dfb",
+    "delayt",
+    "dt",
+    "det",
+    "fadeOutTime",
+    "fadeInTime",
+    "patt",
+    "pdec",
+    "psustain",
+    "psus",
+    "prel",
+    "gate",
+    "gat",
+    "activeLabel",
+    "degree",
+    "mtranspose",
+    "ctranspose",
+    "harmonic",
+    "stepsPerOctave",
+    "octaveR",
+    "nudge",
+    "oct",
+    "bgain",
+    "overgain",
+    "overshape",
+    "panwidth",
+    "panorient",
+    "slide",
+    "semitone",
+    "voice",
+    "dict",
+    "rlp",
+    "rdim",
+    "rfade",
+    "ir",
+    "size",
+    "sz",
+    "rsize",
+    "dist",
+    "compressorKnee",
+    "compressorRatio",
+    "compressorAttack",
+    "compressorRelease",
+    "waveloss",
+    "expression",
+    "sustainpedal",
+    "fshift",
+    "fshiftnote",
+    "fshiftphase",
+    "triode",
+    "krush",
+    "kcutoff",
+    "octer",
+    "octersub",
+    "octersubsub",
+    "ring",
+    "ringf",
+    "ringdf",
+    "freeze",
+    "xsdelay",
+    "tsdelay",
+    "real",
+    "imag",
+    "enhance",
+    "comb",
+    "smear",
+    "scram",
+    "binshift",
+    "hbrick",
+    "lbrick",
+    "frameRate",
+    "frames",
+    "hours",
+    "minutes",
+    "seconds",
+    "songPtr",
+    "uid",
+    "val",
+    "cps",
+    "legato",
+    "dur",
+    "zrand",
+    "curve",
+    "deltaSlide",
+    "pitchJump",
+    "pitchJumpTime",
+    "znoise",
+    "zmod",
+    "zcrush",
+    "zdelay",
+    "zzfx",
+    "colour",
+    "ad",
+    "ds",
+    "ar",
+    "midimap",
+    "ctlNum",
+    "polyTouch",
+    "FXrelease",
+    "FXrel",
+    "FXr",
+    "fxr",
+    "juxby",
+    "juxflipby",
+    "fluxBy",
+    "fluxby",
+    "flux",
+    "loopat",
+    "loopatcps"
+  ],
+  "/packages/core/zyklus.mjs": [],
+  "/packages/core/cyclist.mjs": [
+    "Cyclist"
+  ],
+  "/packages/core/neocyclist.mjs": [],
+  "/packages/core/evaluate.mjs": [
+    "evalScope"
+  ],
+  "/packages/core/schedulerState.mjs": [],
+  "/packages/core/repl.mjs": [
+    "getSchedule"
+  ],
+  "/packages/core/speak.mjs": [
+    "speak"
+  ],
+  "/packages/core/ui.mjs": [],
+  "/packages/core/index.mjs": [],
+  "/packages/csound/index.mjs": [
+    "loadCSound",
+    "loadcsound",
+    "loadCsound",
+    "csound",
+    "loadOrc"
+  ],
+  "/packages/desktopbridge/utils.mjs": [
+    "Invoke",
+    "isTauri"
+  ],
+  "/packages/desktopbridge/midibridge.mjs": [],
+  "/packages/desktopbridge/oscbridge.mjs": [
+    "tauriOscOutput"
+  ],
+  "/packages/desktopbridge/index.mjs": [],
+  "/packages/draw/draw.mjs": [
+    "getDrawContext",
+    "cleanupDraw",
+    "Framer",
+    "Drawer",
+    "getComputedPropertyValue",
+    "getTheme",
+    "setTheme"
+  ],
+  "/packages/draw/animate.mjs": [
+    "x",
+    "y",
+    "w",
+    "angle",
+    "r",
+    "fill",
+    "smear",
+    "rescale",
+    "moveXY",
+    "zoomIn"
+  ],
+  "/packages/draw/color.mjs": [
+    "colorMap",
+    "convertColorToNumber",
+    "convertHexToNumber"
+  ],
+  "/packages/draw/pianoroll.mjs": [
+    "__pianoroll",
+    "getDrawOptions",
+    "getPunchcardPainter",
+    "drawPianoroll"
+  ],
+  "/packages/draw/spiral.mjs": [],
+  "/packages/draw/pitchwheel.mjs": [],
+  "/packages/draw/print.mjs": [],
+  "/packages/draw/index.mjs": [],
+  "/packages/edo/edoscale.mjs": [
+    "EdoScale"
+  ],
+  "/packages/edo/ratios.mjs": [],
+  "/packages/edo/intervals.mjs": [
+    "Intervals"
+  ],
+  "/packages/edo/pitches.mjs": [
+    "Pitches"
+  ],
+  "/packages/edo/edo.mjs": [],
+  "/packages/edo/index.mjs": [
+    "packageName"
+  ],
+  "/packages/superdough/nodePools.mjs": [
+    "isPoolable",
+    "clearNodePool",
+    "releaseNodeToPool",
+    "getNodeFromPool"
+  ],
+  "/packages/superdough/clockbridge.mjs": [
+    "expDecay",
+    "ClockBridge"
+  ],
+  "/packages/superdough/audioContext.mjs": [
+    "setDefaultAudioContext",
+    "setAudioContext",
+    "getAudioContext",
+    "getClockBridge",
+    "getAudioContextCurrentTime"
+  ],
+  "/packages/superdough/logger.mjs": [
+    "setLogger"
+  ],
+  "/packages/superdough/noise.mjs": [
+    "getNoiseBuffer",
+    "getNoiseOscillator",
+    "getNoiseMix"
+  ],
+  "/packages/superdough/util.mjs": [
+    "tokenizeNote",
+    "getAccidentalsOffset",
+    "noteToMidi",
+    "midiToFreq",
+    "clamp",
+    "freqToMidi",
+    "valueToMidi",
+    "nanFallback",
+    "_mod",
+    "getSoundIndex",
+    "secondsToCycle",
+    "getCommonSampleInfo",
+    "getBaseURL"
+  ],
+  "/packages/superdough/helpers.mjs": [
+    "noises",
+    "gainNode",
+    "ensureMinimalOutput",
+    "effectSend",
+    "getWorklet",
+    "getParamADSR",
+    "getEnvelope",
+    "getLfo",
+    "getCompressor",
+    "getADSRValues",
+    "getParamLfo",
+    "applyParameterModulators",
+    "createFilter",
+    "drywet",
+    "getPitchEnvelope",
+    "getVibratoOscillator",
+    "scheduleAtTime",
+    "webAudioTimeout",
+    "applyFM",
+    "distortionAlgorithms",
+    "getDistortionAlgorithm",
+    "getDistortion",
+    "getFrequencyFromValue",
+    "onceEnded",
+    "releaseAudioNode",
+    "cleanupOnEnd"
+  ],
+  "/packages/midi/util.mjs": [],
+  "/packages/midi/input.mjs": [],
+  "/packages/midi/midi.mjs": [
+    "WebMidi",
+    "enableWebMidi",
+    "midicontrolMap",
+    "midisoundMap"
+  ],
+  "/packages/midi/index.mjs": [],
+  "/packages/mini/krill-parser.js": [],
+  "/packages/mini/mini.mjs": [],
+  "/packages/mini/index.mjs": [],
+  "/packages/repl/prebake.mjs": [],
+  "/packages/repl/repl-component.mjs": [],
+  "/packages/repl/index.mjs": [],
+  "/packages/soundfonts/gm.mjs": [],
+  "/packages/soundfonts/fontloader.mjs": [
+    "setSoundfontUrl",
+    "getFontBufferSource",
+    "getFontPitch",
+    "registerSoundfonts"
+  ],
+  "/packages/soundfonts/list.mjs": [
+    "instruments",
+    "drums",
+    "instrumentNames"
+  ],
+  "/packages/soundfonts/sfumato.mjs": [
+    "loadSoundfont"
+  ],
+  "/packages/soundfonts/index.mjs": [],
+  "/packages/superdough/feedbackdelay.mjs": [],
+  "/packages/superdough/reverbGen.mjs": [],
+  "/packages/superdough/reverb.mjs": [],
+  "/packages/superdough/vowel.mjs": [
+    "vowelFormant"
+  ],
+  "/packages/superdough/superdoughdata.mjs": [
+    "getSuperdoughControlTargets"
+  ],
+  "/packages/superdough/modulators.mjs": [
+    "connectLFO",
+    "connectEnvelope",
+    "connectBusModulator"
+  ],
+  "/packages/superdough/sampler.mjs": [
+    "getCachedBuffer",
+    "getDur",
+    "getSampleInfo",
+    "getSampleBuffer",
+    "getSampleBufferSource",
+    "loadBuffer",
+    "reverseBuffer",
+    "getLoadedBuffer",
+    "processSampleMap",
+    "registerSamplesPrefix",
+    "fetchSampleMap",
+    "onTriggerSample",
+    "registerSampleSource"
+  ],
+  "/packages/superdough/superdoughoutput.mjs": [
+    "Orbit",
+    "SuperdoughOutput",
+    "SuperdoughAudioController"
+  ],
+  "/packages/superdough/wavetable.mjs": [
+    "Warpmode",
+    "resetSeenKeys",
+    "registerWaveTable",
+    "onTriggerSynth"
+  ],
+  "/packages/superdough/superdough.mjs": [
+    "DEFAULT_MAX_POLYPHONY",
+    "maxPolyphony",
+    "multiChannelOrbits",
+    "setMultiChannelOrbits",
+    "soundMap",
+    "registerSound",
+    "registerChainEffect",
+    "applyGainCurve",
+    "getSound",
+    "getAudioDevices",
+    "setDefault",
+    "resetDefaults",
+    "setDefaultValue",
+    "getDefaultValue",
+    "setDefaultValues",
+    "resetDefaultValues",
+    "setVersionDefaults",
+    "resetLoadedSounds",
+    "registerWorklet",
+    "loadWorklets",
+    "initAudio",
+    "initAudioOnFirstClick",
+    "getSuperdoughAudioController",
+    "setSuperdoughAudioController",
+    "connectToDestination",
+    "analysers",
+    "analysersData",
+    "getAnalyserById",
+    "getAnalyzerData",
+    "resetGlobalEffects",
+    "superdough"
+  ],
+  "/packages/superdough/synth.mjs": [
+    "registerSynthSounds",
+    "waveformN",
+    "getOscillator"
+  ],
+  "/packages/superdough/zzfx_fork.mjs": [
+    "buildSamples"
+  ],
+  "/packages/superdough/zzfx.mjs": [
+    "getZZFX",
+    "registerZZFXSounds"
+  ],
+  "/packages/superdough/dspworklet.mjs": [
+    "dspWorklet",
+    "rawdsp",
+    "rawdspOutput"
+  ],
+  "/packages/superdough/index.mjs": [],
+  "/packages/tonal/tonleiter.mjs": [
+    "pc2chroma",
+    "rotateChroma",
+    "chroma2pc",
+    "tokenizeChord",
+    "note2pc",
+    "note2oct",
+    "note2midi",
+    "note2chroma",
+    "midi2chroma",
+    "pitch2chroma",
+    "step2semitones",
+    "x2midi",
+    "scaleStep",
+    "nearestNumberIndex",
+    "stepInNamedScale",
+    "renderVoicing",
+    "accidentalOffset",
+    "Step",
+    "Note"
+  ],
+  "/packages/tonal/tonal.mjs": [
+    "trans",
+    "scaleTrans",
+    "strans"
+  ],
+  "/packages/tonal/ireal.mjs": [
+    "simple",
+    "complex"
+  ],
+  "/packages/tonal/voicings.mjs": [
+    "voicingRegistry",
+    "setDefaultVoicings",
+    "setVoicingRange",
+    "registerVoicings",
+    "voicingAlias",
+    "resetVoicings"
+  ],
+  "/packages/tonal/index.mjs": [
+    "packageName"
+  ],
+  "/packages/transpiler/transpiler.mjs": [
+    "registerLanguage",
+    "getLanguages",
+    "registerTranspilerPlugin",
+    "getPlugins",
+    "transpiler"
+  ],
+  "/packages/transpiler/plugin-kabelsalat.mjs": [
+    "genExprSource",
+    "extractPatternPlaceholders"
+  ],
+  "/packages/transpiler/plugin-mini.mjs": [],
+  "/packages/transpiler/plugin-sample.mjs": [
+    "withAwait"
+  ],
+  "/packages/transpiler/plugin-widgets.mjs": [
+    "registerWidgetType",
+    "widgetTranspilerPlugins",
+    "getWidgetID"
+  ],
+  "/packages/transpiler/index.mjs": [],
+  "/packages/webaudio/util.mjs": [],
+  "/packages/webaudio/webaudio.mjs": [
+    "webaudioOutput",
+    "renderPatternAudio",
+    "webaudioRepl"
+  ],
+  "/packages/webaudio/scope.mjs": [
+    "drawTimeScope",
+    "drawFrequencyScope"
+  ],
+  "/packages/webaudio/spectrum.mjs": [],
+  "/packages/webaudio/index.mjs": [],
+  "/packages/xen/tunejs.js": [],
+  "/packages/xen/xen.mjs": [
+    "ftrans",
+    "fTrans",
+    "fTranspose"
+  ],
+  "/packages/xen/tune.mjs": [],
+  "/packages/xen/index.mjs": [],
+  "/index.mjs": []
+}

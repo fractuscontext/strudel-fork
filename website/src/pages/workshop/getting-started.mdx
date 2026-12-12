@@ -1,0 +1,65 @@
+---
+title: Getting Started
+layout: ../../layouts/MainLayout.astro
+---
+
+import { MiniRepl } from '../../docs/MiniRepl';
+import { examples } from '../../examples.mjs';
+
+# Welcome
+
+<div className="w-32 animate-pulse md:float-right ml-8">![Strudel Icon](/icons/strudel_icon.png)</div>
+
+Welcome to the Strudel documentation pages!
+You've come to the right place if you want to learn how to make music with code.
+
+These pages will introduce you to [Strudel](https://strudel.cc/), a web-based [live coding](https://codeberg.org/toplap/awesome-livecoding/) environment that implements the [Tidal Cycles](https://tidalcycles.org) algorithmic pattern language.
+
+## What is Strudel?
+
+With Strudel, you can expressively write dynamic music pieces.<br/>
+
+[Strudel](https://strudel.cc/) is a version of [Tidal Cycles](https://tidalcycles.org) written in [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript), initiated by [Alex McLean](https://slab.org) and [Felix Roos](https://froos.cc/) in 2022, quickly growing into a collective free/open source project with major [contributors and maintainers](https://codeberg.org/uzu/strudel/activity/contributors) including [Jade Rowland](https://www.instagram.com/_switch_angel/) and [Aria](https://www.instagram.com/gglossingg/).
+Tidal Cycles, also known as Tidal, is a language for [algorithmic pattern](https://algorithmicpattern.org), and though it is most commonly used for [making music](https://tidalcycles.org/docs/showcase), it can be used for any kind of pattern making activity, including [weaving](https://www.youtube.com/watch?v=TfEmEsusXjU).
+
+Tidal was first implemented as a library written in the [Haskell](https://www.haskell.org/) functional programming language, and by itself it does not make any sound.
+To make sound, it has to be connected to a sound engine, and by default this is a [SuperCollider](https://supercollider.github.io/) plugin called [SuperDirt](https://codeberg.org/musikinformatik/SuperDirt).
+As such, it can be difficult for first-time users to install both Tidal Cycles and SuperDirt, as there are many small details to get right.
+Strudel however runs directly in your web browser, does not require any custom software installation, and can make sound all by itself.
+
+You don't need to know JavaScript or Tidal Cycles to make music with Strudel.
+This interactive tutorial will guide you through the basics of Strudel.<br/>
+
+## What can you do with Strudel?
+
+- Live code music: make music with code in real time.
+- Algorithmic composition: compose music using tidal's unique approach to pattern manipulation.
+- Teaching: focussing on a low barrier of entry, Strudel is a good fit for teaching music and code at the same time.
+- Integrate into your existing music setup: either via MIDI or OSC, you can use Strudel as a really flexible sequencer.
+
+## Strudel REPL and MiniREPL
+
+The main place to actually make music with Strudel is the [Strudel REPL](https://strudel.cc/) ([what is a REPL?](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop)), but in these pages you will also encounter interactive "MiniREPLs" where you can listen to and edit Strudel patterns.
+Try clicking the play icon below:
+
+<MiniRepl client:idle tune={`s("bd sd")`} punchcard />
+
+Then edit the text so it reads `s("bd sd cp hh")` and click the refresh icon.
+Congratulations, you have now live coded your first Strudel pattern!
+
+## Show me some demos!
+
+Here are some examples of how strudel can sound:
+
+<MiniRepl client:idle tunes={examples} />
+
+These examples cannot fully encompass the variety of things you can do, so [check out the showcase](/intro/showcase/) for some videos of how people use Strudel.
+
+## Contribute to Strudel
+
+You can contribute to it clicking 'Edit this page' in the top right, or by visiting the [Strudel Codeberg page](https://codeberg.org/uzu/strudel/).
+
+## Getting Started
+
+The best way to start learning Strudel is the workshop.
+If you're ready to dive in, let's start with your [first sounds](/workshop/first-sounds)

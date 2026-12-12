@@ -1,0 +1,13 @@
+[workspace]
+channels = ["conda-forge"]
+name = "strudel"
+platforms = ["linux-64"]
+version = "0.1.0"
+
+[tasks]
+build = "pnpm install"
+test = "pnpm start"
+
+[dependencies]
+pnpm = ">=12.27.0,<13"
+nodejs = ">=26.14.0,<26.15"

@@ -1,0 +1,262 @@
+---
+title: Internals
+layout: ../../layouts/MainLayout.astro
+---
+
+import { MiniRepl } from '../../docs/MiniRepl';
+import { JsDoc } from '../../docs/JsDoc';
+import { docs } from '../../jsDocsUtils.mjs';
+
+# Internal Functions
+
+These functions are more low level, probably not needed by the live coder.
+
+# Haskell-style functor, applicative and monadic operations
+
+## withValue
+
+<JsDoc client:idle entity={docs['Pattern#withValue']} h={0} />
+
+## appWhole
+
+<JsDoc client:idle entity={docs['Pattern#appWhole']} h={0} />
+
+## appBoth
+
+<JsDoc client:idle entity={docs['Pattern#appBoth']} h={0} />
+
+## appLeft
+
+<JsDoc client:idle entity={docs['Pattern#appLeft']} h={0} />
+
+## appRight
+
+<JsDoc client:idle entity={docs['Pattern#appRight']} h={0} />
+
+## bindWhole
+
+<JsDoc client:idle entity={docs['Pattern#bindWhole']} h={0} />
+
+## bind
+
+<JsDoc client:idle entity={docs['Pattern#bind']} h={0} />
+
+## join
+
+<JsDoc client:idle entity={docs['Pattern#join']} h={0} />
+
+## outerBind
+
+<JsDoc client:idle entity={docs['Pattern#outerBind']} h={0} />
+
+## outerJoin
+
+<JsDoc client:idle entity={docs['Pattern#outerJoin']} h={0} />
+
+## innerBind
+
+<JsDoc client:idle entity={docs['Pattern#innerBind']} h={0} />
+
+## innerJoin
+
+<JsDoc client:idle entity={docs['Pattern#innerJoin']} h={0} />
+
+## resetJoin
+
+<JsDoc client:idle entity={docs['Pattern#resetJoin']} h={0} />
+
+## restartJoin
+
+<JsDoc client:idle entity={docs['Pattern#restartJoin']} h={0} />
+
+## squeezeJoin
+
+<JsDoc client:idle entity={docs['Pattern#squeezeJoin']} h={0} />
+
+## squeezeBind
+
+<JsDoc client:idle entity={docs['Pattern#squeezeBind']} h={0} />
+
+# Utility methods mainly for internal use
+
+## queryArc
+
+<JsDoc client:idle entity={docs['Pattern#queryArc']} h={0} />
+
+## splitQueries
+
+<JsDoc client:idle entity={docs['Pattern#splitQueries']} h={0} />
+
+## withQuerySpan
+
+<JsDoc client:idle entity={docs['Pattern#withQuerySpan']} h={0} />
+
+## withQuerySpanMaybe
+
+<JsDoc client:idle entity={docs['Pattern#withQuerySpanMaybe']} h={0} />
+
+## withQueryTime
+
+<JsDoc client:idle entity={docs['Pattern#withQueryTime']} h={0} />
+
+## withHapSpan
+
+<JsDoc client:idle entity={docs['Pattern#withHapSpan']} h={0} />
+
+## withHapTime
+
+<JsDoc client:idle entity={docs['Pattern#withHapTime']} h={0} />
+
+## withHaps
+
+<JsDoc client:idle entity={docs['Pattern#withHaps']} h={0} />
+
+## withHap
+
+<JsDoc client:idle entity={docs['Pattern#withHap']} h={0} />
+
+## setContext
+
+<JsDoc client:idle entity={docs['Pattern#setContext']} h={0} />
+
+## withContext
+
+<JsDoc client:idle entity={docs['Pattern#setContext']} h={0} />
+
+## stripContext
+
+<JsDoc client:idle entity={docs['Pattern#stripContext']} h={0} />
+
+## withLoc
+
+<JsDoc client:idle entity={docs['Pattern#withLoc']} h={0} />
+
+## filterHaps
+
+<JsDoc client:idle entity={docs['Pattern#filterHaps']} h={0} />
+
+## filterValues
+
+<JsDoc client:idle entity={docs['Pattern#filterValues']} h={0} />
+
+## removeUndefineds
+
+<JsDoc client:idle entity={docs['Pattern#filterValues']} h={0} />
+
+## onsetsOnly
+
+<JsDoc client:idle entity={docs['Pattern#onsetsOnly']} h={0} />
+
+## discreteOnly
+
+<JsDoc client:idle entity={docs['Pattern#discreteOnly']} h={0} />
+
+## defragmentHaps
+
+<JsDoc client:idle entity={docs['Pattern#defragmentHaps']} h={0} />
+
+## firstCycle
+
+<JsDoc client:idle entity={docs['Pattern#firstCycle']} h={0} />
+
+## firstCycleValues
+
+<JsDoc client:idle entity={docs['Pattern#firstCycleValues']} h={0} />
+
+## showFirstCycle
+
+<JsDoc client:idle entity={docs['Pattern#showFirstCycle']} h={0} />
+
+## sortHapsByPart
+
+<JsDoc client:idle entity={docs['Pattern#sortHapsByPart']} h={0} />
+
+## asNumber
+
+<JsDoc client:idle entity={docs['Pattern#sortHapsByPart']} h={0} />
+
+# Operators
+
+- \_opIn
+- \_opOut
+- \_opMix
+- \_opSqueeze
+- \_opSqueezeOut
+- \_opTrig
+- \_opTrigzero
+
+# Other
+
+## onSchedule
+
+<JsDoc client:idle entity={docs['Pattern#onSchedule']} h={0} />
+
+## log
+
+<JsDoc client:idle entity={docs['Pattern#log']} h={0} />
+
+## logValues
+
+<JsDoc client:idle entity={docs['Pattern#logValues']} h={0} />
+
+## drawLine
+
+<JsDoc client:idle entity={docs['Pattern#drawLine']} h={0} />
+
+## collect
+
+# Functions
+
+## groupHapsBy
+
+<JsDoc client:idle entity={docs['groupHapsBy']} h={0} />
+
+## pure
+
+<JsDoc client:idle entity={docs['pure']} h={0} />
+
+## reify
+
+<JsDoc client:idle entity={docs['reify']} h={0} />
+
+## slowcatPrime
+
+<JsDoc client:idle entity={docs['slowcatPrime']} h={0} />
+
+## isPattern
+
+<JsDoc client:idle entity={docs['isPattern']} h={0} />
+
+## register
+
+<JsDoc client:idle entity={docs['register']} h={0} />
+
+## toBipolar
+
+<JsDoc client:idle entity={docs['toBipolar']} h={0} />
+
+## fromBipolar
+
+<JsDoc client:idle entity={docs['fromBipolar']} h={0} />
+
+## compressSpan
+
+<JsDoc client:idle entity={docs['compressSpan']} h={0} />
+
+## focus
+
+<JsDoc client:idle entity={docs['focus']} h={0} />
+
+## focusSpan
+
+## \_composeOp
+
+# Composers
+
+```
+set keep keepif add sub mul div mod pow band bor bxor blshift brshift lt gt lte gte eq eqt ne net and or func
+```
+
+```
+In Out Mix Squeeze SqueezeOut Trig Trigzero
+```
