@@ -73,6 +73,12 @@ export const setDefaultJoin = (alignment) => {
   }
 };
 
+const checkArity = (name, args, expected) => {
+  if (args.length !== expected) {
+    throw new Error(`.${name}() expects ${expected} ${expected === 1 ? 'input' : 'inputs'} but got ${args.length}.`);
+  }
+};
+
 // pattern operators
 const OPERATORS = {
   /**
@@ -361,15 +367,18 @@ const setupAlignments = () => {
         // create a function object that calls the default behavior
         //     note that wrapper[DEFAULT_ALIGNMENT] in the body of this function
         //     is not yet defined at this time but its definition is added inside the loop below
-        const wrapper = (...otherArgs) => wrapper[DEFAULT_ALIGNMENT](...otherArgs);
-
+        // const wrapper = (other) => wrapper[DEFAULT_ALIGNMENT](other);
+        const wrapper = function (...args) {
+          checkArity(operator, args, 1);
+          return wrapper[DEFAULT_ALIGNMENT](args[0]);
+        };
         // add methods to that function object for each behaviour
         for (const [alignment, alignmentFunc] of Object.entries(ALIGNMENTS)) {
-          wrapper[alignment.toLowerCase()] = function (...otherArgs) {
-            // we currently support "0 1".add(2, 3, 4) as an alternative for "0 1".add("2 3 4")
-            // so we wrap otherArgs in a sequence
-            const other = sequence(otherArgs);
-            // hack to remove undefs when doing 'keepif'
+          const alignmentName = alignment.toLowerCase();
+          wrapper[alignmentName] = function (...args) {
+            checkArity(`${operator}.${alignmentName}`, args, 1);
+
+            const other = args[0];
             if (operator === 'keepif') {
               // avoid union, as we want to throw away the value of 'b' completely
               return alignmentFunc(self, other, (a) => (b) => operatorFunc(a, b)).removeUndefineds();
@@ -408,7 +417,8 @@ setupAlignments();
 // Default op to 'set', e.g. pat.squeeze(pat2) = pat.set.squeeze(pat2)
 for (const alignment of ALIGNMENT_KEYS) {
   Pattern.prototype[alignment] = function (...args) {
-    return this.set[alignment](args);
+    checkArity(alignment, args, 1);
+    return this.set[alignment](args[0]);
   };
 }
 // binary composers
@@ -424,10 +434,12 @@ for (const alignment of ALIGNMENT_KEYS) {
  *   .slow(2)
  */
 Pattern.prototype.struct = function (...args) {
-  return this.keepif.out(...args);
+  checkArity('struct', args, 1);
+  return this.keepif.out(args[0]);
 };
 Pattern.prototype.structAll = function (...args) {
-  return this.keep.out(...args);
+  checkArity('structAll', args, 1);
+  return this.keep.out(args[0]);
 };
 /**
  * Returns silence when mask is 0 or "~"
@@ -439,10 +451,12 @@ Pattern.prototype.structAll = function (...args) {
  * note("c [eb,g] d [eb,g]").mask("<1 [0 1]>")
  */
 Pattern.prototype.mask = function (...args) {
-  return this.keepif.in(...args);
+  checkArity('mask', args, 1);
+  return this.keepif.in(args[0]);
 };
 Pattern.prototype.maskAll = function (...args) {
-  return this.keep.in(...args);
+  checkArity('maskAll', args, 1);
+  return this.keep.in(args[0]);
 };
 /**
  * Resets the pattern to the start of the cycle for each onset of the reset pattern.
@@ -454,10 +468,12 @@ Pattern.prototype.maskAll = function (...args) {
  * s("[<bd lt> sd]*2, hh*8").reset("<x@3 x(5,8)>")
  */
 Pattern.prototype.reset = function (...args) {
-  return this.keepif.reset(...args);
+  checkArity('reset', args, 1);
+  return this.keepif.reset(args[0]);
 };
 Pattern.prototype.resetAll = function (...args) {
-  return this.keep.reset(...args);
+  checkArity('resetAll', args, 1);
+  return this.keep.reset(args[0]);
 };
 /**
  * Restarts the pattern for each onset of the restart pattern.
@@ -470,10 +486,12 @@ Pattern.prototype.resetAll = function (...args) {
  * s("[<bd lt> sd]*2, hh*8").restart("<x@3 x(5,8)>")
  */
 Pattern.prototype.restart = function (...args) {
-  return this.keepif.restart(...args);
+  checkArity('restart', args, 1);
+  return this.keepif.restart(args[0]);
 };
 Pattern.prototype.restartAll = function (...args) {
-  return this.keep.restart(...args);
+  checkArity('restartAll', args, 1);
+  return this.keep.restart(args[0]);
 };
 
 export const mask = curry((a, b) => reify(b).mask(a));

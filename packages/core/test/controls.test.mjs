@@ -58,7 +58,7 @@ describe('chop', () => {
     );
   });
   it('Can chop(2,3)', () => {
-    expect(pure({ sound: 'a' }).fast(2).chop(2, 3).sortHapsByPart().firstCycle()).toStrictEqual(
+    expect(pure({ sound: 'a' }).fast(2).chop(sequence(2, 3)).sortHapsByPart().firstCycle()).toStrictEqual(
       sequence(
         [
           { sound: 'a', begin: 0, end: 0.5 },

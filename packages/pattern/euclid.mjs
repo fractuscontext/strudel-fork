@@ -14,6 +14,7 @@ import { silence } from './atoms.mjs';
 import { register } from './register.mjs';
 import { timeCat } from './stepwise.mjs';
 import { _morph } from './time-structure.mjs';
+import { fastcat } from './composers.mjs';
 import { rotate, splitAt, zipWith } from './util.mjs';
 import Fraction from './fraction.mjs';
 
@@ -171,7 +172,7 @@ const _euclid = function (pulses, steps, rotation, pat) {
   }
   return pat
     .fast(cycles)
-    .struct(_euclidRot(pulses, totalSteps, rotation))
+    .struct(fastcat(..._euclidRot(pulses, totalSteps, rotation)))
     .slow(cycles);
 };
 

@@ -174,7 +174,7 @@ describe('Pattern', () => {
   });
   describe('out()', () => {
     it('is an alias for set.out()', () => {
-      sameFirst(sequence(1, 2).out(5, 6, 7, 8), sequence(1, 2).set.out(5, 6, 7, 8));
+      sameFirst(sequence(1, 2).out(sequence(5, 6, 7, 8)), sequence(1, 2).set.out(sequence(5, 6, 7, 8)));
     });
   });
   describe('add()', () => {
@@ -192,15 +192,16 @@ describe('Pattern', () => {
       sameFirst(sequence(1, 2).add.out(4), sequence(5, 6).struct(true));
     });
     it('can Mix() structure', () => {
-      expect(sequence(1, 2).add.mix(silence, 5, silence).firstCycle()).toStrictEqual([
-        new Hap(ts(1 / 3, 1 / 2), ts(1 / 3, 1 / 2), 6),
-        new Hap(ts(1 / 2, 2 / 3), ts(1 / 2, 2 / 3), 7),
-      ]);
+      expect(
+        sequence(1, 2)
+          .add.mix(sequence(silence, 5, silence))
+          .firstCycle(),
+      ).toStrictEqual([new Hap(ts(1 / 3, 1 / 2), ts(1 / 3, 1 / 2), 6), new Hap(ts(1 / 2, 2 / 3), ts(1 / 2, 2 / 3), 7)]);
     });
     it('can Reset() structure', () => {
       sameFirst(
         slowcat(sequence(1, 2, 3, 4), 5, sequence(6, 7, 8, 9), 10)
-          .add.reset(20, 30)
+          .add.reset(sequence(20, 30))
           .early(2),
         sequence(26, 27, 36, 37),
       );
@@ -208,7 +209,7 @@ describe('Pattern', () => {
     it('can Restart() structure', () => {
       sameFirst(
         slowcat(sequence(1, 2, 3, 4), 5, sequence(6, 7, 8, 9), 10)
-          .add.restart(20, 30)
+          .add.restart(sequence(20, 30))
           .early(2),
         sequence(21, 22, 31, 32),
       );
@@ -227,7 +228,7 @@ describe('Pattern', () => {
     });
     it('can SqueezeOut() structure', () => {
       sameFirst(
-        sequence(1, [2, 3]).add.squeezeout(10, 20, 30),
+        sequence(1, [2, 3]).add.squeezeout(sequence(10, 20, 30)),
         sequence([11, [12, 13]], [21, [22, 23]], [31, [32, 33]]),
       );
     });
@@ -244,15 +245,16 @@ describe('Pattern', () => {
       sameFirst(sequence(1, 2).keep.out(4), sequence(1, 2).struct(true));
     });
     it('can Mix() structure', () => {
-      expect(sequence(1, 2).keep.mix(silence, 5, silence).firstCycle()).toStrictEqual([
-        new Hap(ts(1 / 3, 1 / 2), ts(1 / 3, 1 / 2), 1),
-        new Hap(ts(1 / 2, 2 / 3), ts(1 / 2, 2 / 3), 2),
-      ]);
+      expect(
+        sequence(1, 2)
+          .keep.mix(sequence(silence, 5, silence))
+          .firstCycle(),
+      ).toStrictEqual([new Hap(ts(1 / 3, 1 / 2), ts(1 / 3, 1 / 2), 1), new Hap(ts(1 / 2, 2 / 3), ts(1 / 2, 2 / 3), 2)]);
     });
     it('can Reset() structure', () => {
       sameFirst(
         slowcat(sequence(1, 2, 3, 4), 5, sequence(6, 7, 8, 9), 10)
-          .keep.reset(20, 30)
+          .keep.reset(sequence(20, 30))
           .early(2),
         sequence(6, 7, 6, 7),
       );
@@ -260,7 +262,7 @@ describe('Pattern', () => {
     it('can Restart() structure', () => {
       sameFirst(
         slowcat(sequence(1, 2, 3, 4), 5, sequence(6, 7, 8, 9), 10)
-          .keep.restart(20, 30)
+          .keep.restart(sequence(20, 30))
           .early(2),
         sequence(1, 2, 1, 2),
       );
@@ -278,27 +280,31 @@ describe('Pattern', () => {
       );
     });
     it('can SqueezeOut() structure', () => {
-      sameFirst(sequence(1, [2, 3]).keep.squeezeout(10, 20, 30), sequence([1, [2, 3]], [1, [2, 3]], [1, [2, 3]]));
+      sameFirst(
+        sequence(1, [2, 3]).keep.squeezeout(sequence(10, 20, 30)),
+        sequence([1, [2, 3]], [1, [2, 3]], [1, [2, 3]]),
+      );
     });
   });
   describe('keepif()', () => {
     it('can structure In()', () => {
-      sameFirst(sequence(3, 4).keepif(true, false), sequence(3, silence));
-      sameFirst(sequence(3, 4).keepif.in(true, false), sequence(3, silence));
+      sameFirst(sequence(3, 4).keepif(sequence(true, false)), sequence(3, silence));
+      sameFirst(sequence(3, 4).keepif.in(sequence(true, false)), sequence(3, silence));
     });
     it('can structure Out()', () => {
-      sameFirst(pure(1).keepif.out(true, false), sequence(1, silence));
+      sameFirst(pure(1).keepif.out(sequence(true, false)), sequence(1, silence));
     });
     it('can Mix() structure', () => {
-      expect(sequence(1, 2).keepif.mix(false, true, false).firstCycle()).toStrictEqual([
-        new Hap(ts(1 / 3, 1 / 2), ts(1 / 3, 1 / 2), 1),
-        new Hap(ts(1 / 2, 2 / 3), ts(1 / 2, 2 / 3), 2),
-      ]);
+      expect(
+        sequence(1, 2)
+          .keepif.mix(sequence(false, true, false))
+          .firstCycle(),
+      ).toStrictEqual([new Hap(ts(1 / 3, 1 / 2), ts(1 / 3, 1 / 2), 1), new Hap(ts(1 / 2, 2 / 3), ts(1 / 2, 2 / 3), 2)]);
     });
     it('can Reset() structure', () => {
       sameFirst(
         slowcat(sequence(1, 2, 3, 4), 5, sequence(6, 7, 8, 9), 10)
-          .keepif.reset(false, true)
+          .keepif.reset(sequence(false, true))
           .early(2),
         sequence(silence, silence, 6, 7),
       );
@@ -306,7 +312,7 @@ describe('Pattern', () => {
     it('can Restart() structure', () => {
       sameFirst(
         slowcat(sequence(1, 2, 3, 4), 5, sequence(6, 7, 8, 9), 10)
-          .keepif.restart(false, true)
+          .keepif.restart(sequence(false, true))
           .early(2),
         sequence(silence, silence, 1, 2),
       );
@@ -324,7 +330,10 @@ describe('Pattern', () => {
       );
     });
     it('can SqueezeOut() structure', () => {
-      sameFirst(sequence(1, [2, 3]).keepif.squeezeout(true, true, false), sequence([1, [2, 3]], [1, [2, 3]], silence));
+      sameFirst(
+        sequence(sequence(1, [2, 3])).keepif.squeezeout(sequence(true, true, false)),
+        sequence([1, [2, 3]], [1, [2, 3]], silence),
+      );
     });
   });
   describe('sub()', () => {
@@ -364,7 +373,7 @@ describe('Pattern', () => {
     });
     describe('setOut()', () => {
       it('Can set things with structure from second pattern', () => {
-        sameFirst(sequence(1, 2).set.out(4), pure(4).mask(true, true));
+        sameFirst(sequence(1, 2).set.out(4), pure(4).mask(sequence(true, true)));
       });
     });
     describe('setSqueeze()', () => {
@@ -380,7 +389,7 @@ describe('Pattern', () => {
           ),
         );
         sameFirst(
-          sequence(1, [2, 3]).set.squeeze('a', 'b', 'c'),
+          sequence(1, [2, 3]).set.squeeze(sequence('a', 'b', 'c')),
           sequence(
             ['a', 'b', 'c'],
             [
@@ -449,16 +458,16 @@ describe('Pattern', () => {
     });
     it('defaults to accepting sequences', () => {
       expect(sequence('a', 'b', 'c').fast(sequence(1.5, 2)).sortHapsByPart().firstCycle()).toStrictEqual(
-        sequence('a', 'b', 'c').fast(1.5, 2).sortHapsByPart().firstCycle(),
+        sequence('a', 'b', 'c').fast(sequence(1.5, 2)).sortHapsByPart().firstCycle(),
       );
     });
     it('works as a static function', () => {
-      expect(sequence(1, 2, 3).fast(1, 2).firstCycle()).toStrictEqual(
+      expect(sequence(1, 2, 3).fast(sequence(1, 2)).firstCycle()).toStrictEqual(
         fast(sequence(1, 2), sequence(1, 2, 3)).firstCycle(),
       );
     });
     it('works as a curried static function', () => {
-      expect(sequence(1, 2, 3).fast(1, 2).firstCycle()).toStrictEqual(
+      expect(sequence(1, 2, 3).fast(sequence(1, 2)).firstCycle()).toStrictEqual(
         fast(sequence(1, 2))(sequence(1, 2, 3)).firstCycle(),
       );
     });
@@ -752,7 +761,11 @@ describe('Pattern', () => {
       ).toStrictEqual(sequence('a', ['a', silence], 'a').firstCycle());
     });
     it('Can structure a continuous pattern', () => {
-      expect(steady('a').struct(true, [true, true]).firstCycle()).toStrictEqual(sequence('a', ['a', 'a']).firstCycle());
+      expect(
+        steady('a')
+          .struct(sequence(true, [true, true]))
+          .firstCycle(),
+      ).toStrictEqual(sequence('a', ['a', 'a']).firstCycle());
     });
   });
   describe('mask()', () => {
@@ -842,18 +855,20 @@ describe('Pattern', () => {
     });
     it('Can apply a pattern of functions', () => {
       expect(sequence('a', 'b').apply(fast(2)).firstCycle()).toStrictEqual(sequence('a', 'b').fast(2).firstCycle());
-      expect(sequence('a', 'b').apply(fast(2), fast(3)).firstCycle()).toStrictEqual(
-        sequence('a', 'b').fast(2, 3).firstCycle(),
-      );
+      expect(
+        sequence('a', 'b')
+          .apply(sequence(fast(2), fast(3)))
+          .firstCycle(),
+      ).toStrictEqual(sequence('a', 'b').fast(sequence(2, 3)).firstCycle());
     });
   });
   describe('layer', () => {
     it('Can layer up multiple functions', () => {
       expect(
         sequence(1, 2, 3)
-          .layer(fast(2), (pat) => pat.add(3, 4))
+          .layer(fast(2), (pat) => pat.add(sequence(3, 4)))
           .firstCycle(),
-      ).toStrictEqual(stack(sequence(1, 2, 3).fast(2), sequence(1, 2, 3).add(3, 4)).firstCycle());
+      ).toStrictEqual(stack(sequence(1, 2, 3).fast(2), sequence(1, 2, 3).add(sequence(3, 4))).firstCycle());
     });
   });
   describe('early', () => {
@@ -970,25 +985,37 @@ describe('Pattern', () => {
   });
   describe('alignments', () => {
     it('Can squeeze arguments', () => {
-      expect(sequence(1, 2).add.squeeze(4, 5).firstCycle()).toStrictEqual(sequence(5, 6, 6, 7).firstCycle());
+      expect(sequence(1, 2).add.squeeze(sequence(4, 5)).firstCycle()).toStrictEqual(sequence(5, 6, 6, 7).firstCycle());
     });
   });
   describe('defragmentHaps', () => {
     it('Can merge two touching haps with same whole and value', () => {
-      expect(stack(pure('a').mask(1, 0), pure('a').mask(0, 1)).defragmentHaps().firstCycle().length).toStrictEqual(1);
+      expect(
+        stack(pure('a').mask(sequence(1, 0)), pure('a').mask(sequence(0, 1)))
+          .defragmentHaps()
+          .firstCycle().length,
+      ).toStrictEqual(1);
     });
     it('Doesnt merge two overlapping haps', () => {
       expect(
-        stack(pure('a').mask(1, 1, 0), pure('a').mask(0, 1))
+        stack(pure('a').mask(sequence(1, 1, 0)), pure('a').mask(sequence(0, 1)))
           .defragmentHaps()
           .firstCycle().length,
       ).toStrictEqual(2);
     });
     it('Doesnt merge two touching haps with different values', () => {
-      expect(stack(pure('a').mask(1, 0), pure('b').mask(0, 1)).defragmentHaps().firstCycle().length).toStrictEqual(2);
+      expect(
+        stack(pure('a').mask(sequence(1, 0)), pure('b').mask(sequence(0, 1)))
+          .defragmentHaps()
+          .firstCycle().length,
+      ).toStrictEqual(2);
     });
     it('Doesnt merge two touching haps with different wholes', () => {
-      expect(stack(sequence('a', silence), pure('a').mask(0, 1)).defragmentHaps().firstCycle().length).toStrictEqual(2);
+      expect(
+        stack(sequence('a', silence), pure('a').mask(sequence(0, 1)))
+          .defragmentHaps()
+          .firstCycle().length,
+      ).toStrictEqual(2);
     });
   });
   describe('press', () => {
@@ -1183,22 +1210,25 @@ describe('Pattern', () => {
       expect(sameFirst(pure('a').drop(0), pure('a')));
     });
     it('can drop nothing, repeatedly', () => {
-      expect(sameFirst(pure('a').drop(0, 0), fastcat('a', 'a')));
+      expect(sameFirst(pure('a').drop(sequence(0, 0)), fastcat('a', 'a')));
       for (let i = 0; i < 100; ++i) {
-        expect(sameFirst(pure('a').drop(...Array(i).fill(0)), fastcat(...Array(i).fill('a'))));
+        expect(sameFirst(pure('a').drop(sequence(...Array(i).fill(0))), fastcat(...Array(i).fill('a'))));
       }
     });
   });
   describe('expand', () => {
     it('can expand four things in half', () => {
       expect(
-        sameFirst(sequence(0, 1, 2, 3).expand(1, 0.5), stepcat(sequence(0, 1, 2, 3), sequence(0, 1, 2, 3).expand(0.5))),
+        sameFirst(
+          sequence(0, 1, 2, 3).expand(sequence(1, 0.5)),
+          stepcat(sequence(0, 1, 2, 3), sequence(0, 1, 2, 3).expand(0.5)),
+        ),
       );
     });
     it('can expand five things in half', () => {
       expect(
         sameFirst(
-          sequence(0, 1, 2, 3, 4).expand(1, 0.5),
+          sequence(0, 1, 2, 3, 4).expand(sequence(1, 0.5)),
           stepcat(sequence(0, 1, 2, 3, 4), sequence(0, 1, 2, 3, 4).expand(0.5)),
         ),
       );

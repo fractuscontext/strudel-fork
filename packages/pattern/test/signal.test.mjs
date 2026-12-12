@@ -41,81 +41,150 @@ const sameFirst = (a, b) => {
 
 describe('signal()', () => {
   it('Can make saw/saw2', () => {
-    expect(saw.struct(true, true, true, true).firstCycle()).toStrictEqual(sequence(0, 0.25, 0.5, 0.75).firstCycle());
-    expect(saw2.struct(true, true, true, true).firstCycle()).toStrictEqual(sequence(-1, -0.5, 0, 0.5).firstCycle());
-  });
-  it('Can make isaw/isaw2', () => {
-    expect(isaw.struct(true, true, true, true).firstCycle()).toStrictEqual(sequence(1, 0.75, 0.5, 0.25).firstCycle());
-    expect(isaw2.struct(true, true, true, true).firstCycle()).toStrictEqual(sequence(1, 0.5, 0, -0.5).firstCycle());
-  });
-  it('Can make tri/tri2', () => {
-    expect(tri.struct(true, true, true, true).firstCycle()).toStrictEqual(sequence(0, 0.5, 1, 0.5).firstCycle());
-    expect(tri2.struct(true, true, true, true).firstCycle()).toStrictEqual(sequence(-1, 0, 1, 0).firstCycle());
-  });
-  it('Can make itri/itri2', () => {
-    expect(itri.struct(true, true, true, true).firstCycle()).toStrictEqual(sequence(1, 0.5, 0, 0.5).firstCycle());
-    expect(itri2.struct(true, true, true, true).firstCycle()).toStrictEqual(sequence(1, 0, -1, 0).firstCycle());
-  });
-  it('Can make square/square2', () => {
-    expect(square.struct(true, true, true, true).firstCycle()).toStrictEqual(sequence(0, 0, 1, 1).firstCycle());
-    expect(square2.struct(true, true, true, true).firstCycle()).toStrictEqual(sequence(-1, -1, 1, 1).firstCycle());
-  });
-  it('Can make isquare/isquare2', () => {
-    expect(isquare.struct(true, true, true, true).firstCycle()).toStrictEqual(sequence(1, 1, 0, 0).firstCycle());
-    expect(isquare2.struct(true, true, true, true).firstCycle()).toStrictEqual(sequence(1, 1, -1, -1).firstCycle());
-  });
-  it('Can go into negative time', () => {
-    expect(saw.late(1).struct(true, true, true, true).firstCycle()).toStrictEqual(
+    expect(saw.struct(sequence(true, true, true, true)).firstCycle()).toStrictEqual(
       sequence(0, 0.25, 0.5, 0.75).firstCycle(),
     );
-    expect(saw2.late(1).struct(true, true, true, true).firstCycle()).toStrictEqual(
+    expect(saw2.struct(sequence(true, true, true, true)).firstCycle()).toStrictEqual(
       sequence(-1, -0.5, 0, 0.5).firstCycle(),
     );
-    expect(isaw.late(1).struct(true, true, true, true).firstCycle()).toStrictEqual(
+  });
+  it('Can make isaw/isaw2', () => {
+    expect(isaw.struct(sequence(true, true, true, true)).firstCycle()).toStrictEqual(
       sequence(1, 0.75, 0.5, 0.25).firstCycle(),
     );
-    expect(isaw2.late(1).struct(true, true, true, true).firstCycle()).toStrictEqual(
+    expect(isaw2.struct(sequence(true, true, true, true)).firstCycle()).toStrictEqual(
       sequence(1, 0.5, 0, -0.5).firstCycle(),
     );
-    expect(tri.late(1).struct(true, true, true, true).firstCycle()).toStrictEqual(
+  });
+  it('Can make tri/tri2', () => {
+    expect(tri.struct(sequence(true, true, true, true)).firstCycle()).toStrictEqual(
       sequence(0, 0.5, 1, 0.5).firstCycle(),
     );
-    expect(tri2.late(1).struct(true, true, true, true).firstCycle()).toStrictEqual(sequence(-1, 0, 1, 0).firstCycle());
-    expect(itri.late(1).struct(true, true, true, true).firstCycle()).toStrictEqual(
+    expect(tri2.struct(sequence(true, true, true, true)).firstCycle()).toStrictEqual(
+      sequence(-1, 0, 1, 0).firstCycle(),
+    );
+  });
+  it('Can make itri/itri2', () => {
+    expect(itri.struct(sequence(true, true, true, true)).firstCycle()).toStrictEqual(
       sequence(1, 0.5, 0, 0.5).firstCycle(),
     );
-    expect(itri2.late(1).struct(true, true, true, true).firstCycle()).toStrictEqual(sequence(1, 0, -1, 0).firstCycle());
-    expect(square.late(1).struct(true, true, true, true).firstCycle()).toStrictEqual(sequence(0, 0, 1, 1).firstCycle());
-    expect(square2.late(1).struct(true, true, true, true).firstCycle()).toStrictEqual(
+    expect(itri2.struct(sequence(true, true, true, true)).firstCycle()).toStrictEqual(
+      sequence(1, 0, -1, 0).firstCycle(),
+    );
+  });
+  it('Can make square/square2', () => {
+    expect(square.struct(sequence(true, true, true, true)).firstCycle()).toStrictEqual(
+      sequence(0, 0, 1, 1).firstCycle(),
+    );
+    expect(square2.struct(sequence(true, true, true, true)).firstCycle()).toStrictEqual(
       sequence(-1, -1, 1, 1).firstCycle(),
     );
-    expect(isquare.late(1).struct(true, true, true, true).firstCycle()).toStrictEqual(
+  });
+  it('Can make isquare/isquare2', () => {
+    expect(isquare.struct(sequence(true, true, true, true)).firstCycle()).toStrictEqual(
       sequence(1, 1, 0, 0).firstCycle(),
     );
-    expect(isquare2.late(1).struct(true, true, true, true).firstCycle()).toStrictEqual(
+    expect(isquare2.struct(sequence(true, true, true, true)).firstCycle()).toStrictEqual(
       sequence(1, 1, -1, -1).firstCycle(),
     );
+  });
+  it('Can go into negative time', () => {
+    expect(
+      saw
+        .late(1)
+        .struct(sequence(true, true, true, true))
+        .firstCycle(),
+    ).toStrictEqual(sequence(0, 0.25, 0.5, 0.75).firstCycle());
+    expect(
+      saw2
+        .late(1)
+        .struct(sequence(true, true, true, true))
+        .firstCycle(),
+    ).toStrictEqual(sequence(-1, -0.5, 0, 0.5).firstCycle());
+    expect(
+      isaw
+        .late(1)
+        .struct(sequence(true, true, true, true))
+        .firstCycle(),
+    ).toStrictEqual(sequence(1, 0.75, 0.5, 0.25).firstCycle());
+    expect(
+      isaw2
+        .late(1)
+        .struct(sequence(true, true, true, true))
+        .firstCycle(),
+    ).toStrictEqual(sequence(1, 0.5, 0, -0.5).firstCycle());
+    expect(
+      tri
+        .late(1)
+        .struct(sequence(true, true, true, true))
+        .firstCycle(),
+    ).toStrictEqual(sequence(0, 0.5, 1, 0.5).firstCycle());
+    expect(
+      tri2
+        .late(1)
+        .struct(sequence(true, true, true, true))
+        .firstCycle(),
+    ).toStrictEqual(sequence(-1, 0, 1, 0).firstCycle());
+    expect(
+      itri
+        .late(1)
+        .struct(sequence(true, true, true, true))
+        .firstCycle(),
+    ).toStrictEqual(sequence(1, 0.5, 0, 0.5).firstCycle());
+    expect(
+      itri2
+        .late(1)
+        .struct(sequence(true, true, true, true))
+        .firstCycle(),
+    ).toStrictEqual(sequence(1, 0, -1, 0).firstCycle());
+    expect(
+      square
+        .late(1)
+        .struct(sequence(true, true, true, true))
+        .firstCycle(),
+    ).toStrictEqual(sequence(0, 0, 1, 1).firstCycle());
+    expect(
+      square2
+        .late(1)
+        .struct(sequence(true, true, true, true))
+        .firstCycle(),
+    ).toStrictEqual(sequence(-1, -1, 1, 1).firstCycle());
+    expect(
+      isquare
+        .late(1)
+        .struct(sequence(true, true, true, true))
+        .firstCycle(),
+    ).toStrictEqual(sequence(1, 1, 0, 0).firstCycle());
+    expect(
+      isquare2
+        .late(1)
+        .struct(sequence(true, true, true, true))
+        .firstCycle(),
+    ).toStrictEqual(sequence(1, 1, -1, -1).firstCycle());
   });
 });
 
 describe('cyclesPer', () => {
   it('gives cycles per hap', () => {
     sameFirst(
-      cyclesPer.struct(true, true, true, fastcat(true, true)),
-      sequence(0.25, 0.25, 0.25, fastcat(0.125, 0.125)).fmap(Fraction),
+      cyclesPer.struct(sequence(true, true, true, fastcat(true, true))),
+      sequence(0.25, 0.25, 0.25, fastcat(sequence(0.125, 0.125))).fmap(Fraction),
     );
   });
 });
 describe('per', () => {
   it('gives haps per cycle', () => {
-    sameFirst(per.struct(true, true, true, fastcat(true, true)), sequence(4, 4, 4, fastcat(8, 8)).fmap(Fraction));
+    sameFirst(
+      per.struct(sequence(true, true, true, fastcat(true, true))),
+      sequence(4, 4, 4, fastcat(8, 8)).fmap(Fraction),
+    );
   });
 });
 
 describe('perx', () => {
   it('gives exponential haps per cycle', () => {
     sameFirst(
-      perx.struct(true, true, true, fastcat(true, fastcat(true, true))),
+      perx.struct(sequence(true, true, true, fastcat(true, fastcat(true, true)))),
       sequence(3, 3, 3, fastcat(4, fastcat(5, 5))),
     );
   });
