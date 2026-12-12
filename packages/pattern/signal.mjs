@@ -913,10 +913,10 @@ export const undegrade = register('undegrade', (pat) => pat._undegradeBy(0.5), t
  * @example
  * s("hh*8").sometimesBy(.4, x=>x.speed("0.5"))
  */
-
 export const sometimesBy = register('sometimesBy', function (patx, func, pat) {
+  const transformed = func(pat);
   return reify(patx)
-    .fmap((x) => stack(pat._degradeBy(x), func(pat._undegradeBy(1 - x))))
+    .fmap((x) => stack(pat._degradeBy(x), transformed._undegradeBy(1 - x)))
     .innerJoin();
 });
 
