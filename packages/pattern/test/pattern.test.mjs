@@ -866,9 +866,9 @@ describe('Pattern', () => {
     it('Can layer up multiple functions', () => {
       expect(
         sequence(1, 2, 3)
-          .layer(fast(2), (pat) => pat.add(3, 4))
+          .layer(fast(2), (pat) => pat.add(sequence(3, 4)))
           .firstCycle(),
-      ).toStrictEqual(stack(sequence(1, 2, 3).fast(2), sequence(1, 2, 3).add(3, 4)).firstCycle());
+      ).toStrictEqual(stack(sequence(1, 2, 3).fast(2), sequence(1, 2, 3).add(sequence(3, 4))).firstCycle());
     });
   });
   describe('early', () => {
@@ -990,7 +990,11 @@ describe('Pattern', () => {
   });
   describe('defragmentHaps', () => {
     it('Can merge two touching haps with same whole and value', () => {
-      expect(stack(pure('a').mask(1, 0), pure('a').mask(0, 1)).defragmentHaps().firstCycle().length).toStrictEqual(1);
+      expect(
+        stack(pure('a').mask(sequence(1, 0)), pure('a').mask(sequence(0, 1)))
+          .defragmentHaps()
+          .firstCycle().length,
+      ).toStrictEqual(1);
     });
     it('Doesnt merge two overlapping haps', () => {
       expect(
