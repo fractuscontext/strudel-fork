@@ -130,7 +130,7 @@ export class Pattern {
           hap_val.combineContext(hap_func),
         );
       };
-      return hap_funcs.map((hap_func) => removeUndefineds(hap_vals.map((hap_val) => apply(hap_func, hap_val)))).flat();
+      return hap_funcs.flatMap((hap_func) => removeUndefineds(hap_vals.map((hap_val) => apply(hap_func, hap_val))));
     };
     return new Pattern(query);
   }
@@ -248,10 +248,7 @@ export class Pattern {
           .query(state.setSpan(a.part))
           .map((b) => withWhole(a, b));
       };
-      return pat_val
-        .query(state)
-        .map((a) => match(a))
-        .flat();
+      return pat_val.query(state).flatMap((a) => match(a));
     };
     return new Pattern(query);
   }
@@ -301,7 +298,7 @@ export class Pattern {
           // drop continuous haps from the outer pattern.
           .discreteOnly()
           .query(state)
-          .map((outer_hap) => {
+          .flatMap((outer_hap) => {
             return (
               outer_hap.value
                 // reset = align the inner pattern cycle start to outer pattern haps
@@ -320,7 +317,6 @@ export class Pattern {
                 .filter((hap) => hap.part)
             );
           })
-          .flat()
       );
     });
   }
@@ -368,7 +364,7 @@ export class Pattern {
         }
         return innerHaps.map((innerHap) => munge(outerHap, innerHap));
       }
-      const result = haps.map(flatHap).flat();
+      const result = haps.flatMap(flatHap);
       // remove undefineds
       return result.filter((x) => x);
     }
@@ -432,7 +428,7 @@ export class Pattern {
   splitQueries() {
     const pat = this;
     const q = (state) => {
-      return state.span.spanCycles.map((subspan) => pat.query(state.setSpan(subspan))).flat();
+      return state.span.spanCycles.flatMap((subspan) => pat.query(state.setSpan(subspan)));
     };
     return new Pattern(q);
   }
