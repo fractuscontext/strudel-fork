@@ -23,7 +23,7 @@ function getExports(code) {
   // find all names exported in the file
   return ast.body
     .filter((node) => node?.type === 'ExportNamedDeclaration')
-    .map((node) => {
+    .flatMap((node) => {
       const { declaration } = node;
       if (!declaration) {
         // e.g. "export { Fraction, controls }"
@@ -31,24 +31,21 @@ function getExports(code) {
       }
       switch (declaration.type) {
         case 'VariableDeclaration':
-          return declaration.declarations
-            .map((d) => {
-              switch (d.id.type) {
-                case 'Identifier':
-                  return d.id.name;
-                case 'ObjectPattern':
-                  return d.id.properties.map((p) => p.value.name);
-                default:
-                  return 'unknown declaration: ' + declaration;
-              }
-            })
-            .flat();
+          return declaration.declarations.flatMap((d) => {
+            switch (d.id.type) {
+              case 'Identifier':
+                return d.id.name;
+              case 'ObjectPattern':
+                return d.id.properties.map((p) => p.value.name);
+              default:
+                return 'unknown declaration: ' + declaration;
+            }
+          });
         default:
           // FunctionDeclaration, ClassDeclaration
           return declaration.id.name;
       }
-    })
-    .flat();
+    });
 }
 
 function isDocumented(name, docs) {

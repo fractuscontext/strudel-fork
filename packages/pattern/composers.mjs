@@ -33,24 +33,22 @@ export function stack(...pats) {
   // Array test here is to avoid infinite recursions..
   pats = pats.map((pat) => (Array.isArray(pat) ? sequence(...pat) : reify(pat)));
   const query = (state) =>
-    pats
-      .map((pat) => {
-        if (state.controls.propagateExceptions) {
-          // In tests, we want exceptions to propagate to actually catch problems
-          // and to see the proper stack trace in the test result.
+    pats.flatMap((pat) => {
+      if (state.controls.propagateExceptions) {
+        // In tests, we want exceptions to propagate to actually catch problems
+        // and to see the proper stack trace in the test result.
+        return pat.query(state);
+      } else {
+        try {
+          // An error occurring in one part of the stack should not break
+          // playback of the other parts of the stack.
           return pat.query(state);
-        } else {
-          try {
-            // An error occurring in one part of the stack should not break
-            // playback of the other parts of the stack.
-            return pat.query(state);
-          } catch (e) {
-            errorLogger(e);
-            return [];
-          }
+        } catch (e) {
+          errorLogger(e);
+          return [];
         }
-      })
-      .flat();
+      }
+    });
   const result = new Pattern(query);
   result._steps = lcm(...pats.map((pat) => pat._steps));
   return result;
