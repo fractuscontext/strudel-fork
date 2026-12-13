@@ -57,7 +57,7 @@ export function _retime(timedHaps) {
 export function _slices(haps) {
   // slices evs = map (\s -> ((snd s - fst s), stack $ map value $ fit s evs))
   // $ pairs $ sort $ nubOrd $ 0:1:concatMap (\ev -> start (part ev):stop (part ev):[]) evs
-  const breakpoints = haps.map((hap) => [hap.part.begin, hap.part.end]).flat();
+  const breakpoints = haps.flatMap((hap) => [hap.part.begin, hap.part.end]);
   const unique = uniqsortr([Fraction(0), Fraction(1), ...breakpoints]);
   const slicespans = pairs(unique);
   return slicespans.map((s) => [

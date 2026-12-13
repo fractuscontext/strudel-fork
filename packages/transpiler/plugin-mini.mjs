@@ -116,11 +116,10 @@ function collectHaskellMiniLocations(haskellCode, offset) {
       }
       return acc;
     }, [])
-    .map(([start, end]) => {
+    .flatMap(([start, end]) => {
       const miniString = haskellCode.slice(start, end);
       return getLeafLocations(`"${miniString}"`, offset + start - 1);
-    })
-    .flat();
+    });
 }
 
 function isTemplateLiteral(node, value) {
