@@ -7,6 +7,7 @@ This program is free software: you can redistribute it and/or modify it under th
 import * as strudel from '@strudel/core';
 import {
   superdough,
+  preloadSound,
   getAudioContext,
   setLogger,
   rawdspOutput,
@@ -37,6 +38,9 @@ export const webaudioOutput = (hap, t, cps) => {
   const hapDuration = hap.duration / cps;
   return superdough(hap2value(hap), t, hapDuration, cps, hap.whole?.begin.valueOf());
 };
+
+// the scheduler's onPreload
+export const webaudioPreload = (hap) => preloadSound(hap.value);
 
 export async function renderPatternAudio(
   pattern,
@@ -222,6 +226,7 @@ export function webaudioRepl(options = {}) {
   options = {
     getTime: () => getAudioContext().currentTime,
     onSchedule: webaudioOutput,
+    onPreload: webaudioPreload,
     ...options,
   };
   return repl(options);

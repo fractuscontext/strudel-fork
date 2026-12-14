@@ -58,9 +58,34 @@ export function setMultiChannelOrbits(bool) {
 
 export const soundMap = map();
 
-export function registerSound(key, onTrigger, data = {}) {
+// preload(value): optional, loads the sound's data ahead of time
+export function registerSound(key, onTrigger, data = {}, preload) {
   key = key.toLowerCase().replace(/\s+/g, '_');
-  soundMap.setKey(key, { onTrigger, data });
+  soundMap.setKey(key, { onTrigger, data, preload });
+}
+
+// load the sound a hap value will play; never rejects
+export function preloadSound(value) {
+  if (typeof value !== 'object' || value === null) {
+    return Promise.resolve();
+  }
+  // same lookup as superdough, without changing value
+  let { s = getDefaultValue('s'), bank } = value;
+  if (typeof s !== 'string') {
+    return Promise.resolve();
+  }
+  if (bank) {
+    s = `${bank}_${s}`;
+  }
+  const preload = soundMap.get()[s.toLowerCase()]?.preload;
+  if (!preload) {
+    return Promise.resolve();
+  }
+  try {
+    return Promise.resolve(preload({ ...value, s })).catch(() => {});
+  } catch {
+    return Promise.resolve();
+  }
 }
 
 const chainEffects = {};

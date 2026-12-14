@@ -18,6 +18,7 @@ import {
  * @global
  * @param {object} options
  * @param {*} options.onSchedule
+ * @param {*} options.onPreload (hap) => Promise, preloads a hap's sounds
  * @param {*} options.defaultOutput
  * @param {*} options.onEvalError
  * @param {*} options.beforeEval
@@ -37,6 +38,7 @@ import {
  */
 export function repl({
   onSchedule,
+  onPreload,
   defaultOutput,
   onEvalError,
   beforeEval,
@@ -83,6 +85,7 @@ export function repl({
 
   const schedulerOptions = {
     onSchedule: getSchedule({ onSchedule }),
+    onPreload,
     getTime,
     onToggle: (started) => {
       updateState({ started });

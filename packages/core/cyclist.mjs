@@ -19,6 +19,9 @@ export class Cyclist {
     setInterval,
     clearInterval,
     beforeStart,
+    onPreload,
+    preloadSeconds = 2,
+    maxPreloadWait = 3,
   }) {
     if (onTrigger) {
       throw new Error(
@@ -40,6 +43,12 @@ export class Cyclist {
     this.getTime = getTime; // get absolute time
     this.onToggle = onToggle;
     this.latency = latency; // fixed trigger time offset
+    // onPreload(hap) loads a hap's sounds ahead of time and returns a promise
+    this.onPreload = onPreload;
+    this.preloadSeconds = preloadSeconds;
+    this.maxPreloadWait = maxPreloadWait; // max seconds to wait for preloading
+    this.preloadedUntil = 0; // cycle preloaded up to
+    this.patternVersion = 0; // detects a newer setPattern
     this.clock = createClock(
       getTime,
       // called slightly before each cycle
@@ -143,6 +152,13 @@ export class Cyclist {
               }
             }
           } while (cpsChanged);
+
+          // preload ahead
+          const ahead = this.lastEnd + this.preloadSeconds * this.cps;
+          if (this.onPreload && ahead > this.preloadedUntil) {
+            this.preload(this.pattern, Math.max(this.preloadedUntil, this.lastEnd), ahead);
+            this.preloadedUntil = ahead;
+          }
         } catch (e) {
           errorLogger(e);
           onError?.(e);
@@ -166,16 +182,45 @@ export class Cyclist {
     this.started = v;
     this.onToggle?.(v);
   }
+  // preload the haps starting in [from, to)
+  preload(pattern, from, to) {
+    if (!this.onPreload || !pattern || !(to > from)) {
+      return [];
+    }
+    try {
+      return pattern
+        .queryArc(from, to, { _cps: this.cps, cyclist: 'cyclist' })
+        .filter((hap) => hap.hasOnset())
+        .map((hap) => this.onPreload(hap));
+    } catch (e) {
+      errorLogger(e);
+      return [];
+    }
+  }
+  // preload the first preloadSeconds, waiting maxPreloadWait at most
+  async warmUp(pattern, from) {
+    const to = from + this.preloadSeconds * this.cps;
+    const loading = this.preload(pattern, from, to);
+    if (loading.length) {
+      let timer;
+      const timeout = new Promise((resolve) => (timer = setTimeout(resolve, this.maxPreloadWait * 1000)));
+      await Promise.race([Promise.allSettled(loading), timeout]);
+      clearTimeout(timer);
+    }
+    return to;
+  }
   async start() {
     await this.beforeStart?.();
+    if (!this.pattern) {
+      throw new Error('Scheduler: no pattern set! call .setPattern first.');
+    }
+    // load the opening sounds before starting
+    this.preloadedUntil = await this.warmUp(this.pattern, this.lastEnd);
     this.checkpoint = {
       cycles: 0,
       seconds: 0,
     };
     this.num_ticks_since_checkpoint = 0;
-    if (!this.pattern) {
-      throw new Error('Scheduler: no pattern set! call .setPattern first.');
-    }
     logger('[cyclist] start');
     this.clock.start();
     this.setStarted(true);
@@ -192,6 +237,17 @@ export class Cyclist {
     this.setStarted(false);
   }
   async setPattern(pat, autostart = false) {
+    const version = ++this.patternVersion;
+    if (this.started && this.onPreload) {
+      // keep the old pattern playing until the new one's sounds are loaded
+      const preloadedUntil = await this.warmUp(pat, this.lastEnd);
+      if (version !== this.patternVersion) {
+        return; // superseded by a newer pattern
+      }
+      this.preloadedUntil = preloadedUntil;
+    } else {
+      this.preloadedUntil = 0; // the next tick preloads from here
+    }
     this.pattern = pat;
     if (autostart && !this.started) {
       await this.start();
