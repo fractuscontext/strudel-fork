@@ -118,7 +118,17 @@ export const loadBuffer = (url, ac, s, n = 0) => {
     logger(`[sampler] load ${label}..`, 'load-sample', { url });
     const timestamp = Date.now();
     loadCache[url] = fetch(url)
-      .then((res) => res.arrayBuffer())
+      .catch((err) => {
+        // don't cache network errors, so the next note retries
+        delete loadCache[url];
+        throw err;
+      })
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error(`[sampler] could not load ${label}: HTTP ${res.status} (${url})`);
+        }
+        return res.arrayBuffer();
+      })
       .then(async (res) => {
         const took = Date.now() - timestamp;
         const size = humanFileSize(res.byteLength);
