@@ -86,7 +86,7 @@ export async function getFontPitch(name, pitch, ac) {
     if (!zone) {
       throw new Error('no soundfont zone found for preset ', name, 'pitch', pitch);
     }
-    const buffer = await getBuffer(zone, ac);
+    const buffer = await getZoneBuffer(zone, ac);
     if (!buffer) {
       throw new Error(`no soundfont buffer found for preset ${name}, pitch: ${pitch}`);
     }
@@ -94,6 +94,22 @@ export async function getFontPitch(name, pitch, ac) {
   };
   bufferCache[key] = load(); // dont await here to cache promise immediately!
   return bufferCache[key];
+}
+
+// decode each zone once, shared by all its pitches
+const zoneBuffers = new WeakMap(); // zone -> Promise<AudioBuffer>
+function getZoneBuffer(zone, ac) {
+  if (!zoneBuffers.has(zone)) {
+    const decoding = getBuffer(zone, ac).then((buffer) => {
+      if (buffer) {
+        // free the base64 once decoded
+        delete zone.file;
+      }
+      return buffer;
+    });
+    zoneBuffers.set(zone, decoding);
+  }
+  return zoneBuffers.get(zone);
 }
 
 function findZone(preset, pitch) {
