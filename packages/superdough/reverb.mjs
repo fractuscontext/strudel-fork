@@ -4,8 +4,9 @@ import { clamp } from './util.mjs';
 if (typeof AudioContext !== 'undefined') {
   BaseAudioContext.prototype.adjustLength = function (duration, buffer, speed = 1, offsetAmount = 0) {
     const sampleOffset = Math.floor(clamp(offsetAmount, 0, 1) * buffer.length);
-    const newLength = buffer.sampleRate * duration;
-    const newBuffer = this.createBuffer(buffer.numberOfChannels, buffer.length, buffer.sampleRate);
+    // buffer length follows roomsize
+    const newLength = Math.max(1, Math.round(buffer.sampleRate * duration));
+    const newBuffer = this.createBuffer(buffer.numberOfChannels, newLength, buffer.sampleRate);
     for (let channel = 0; channel < buffer.numberOfChannels; channel++) {
       let oldData = buffer.getChannelData(channel);
       let newData = newBuffer.getChannelData(channel);
@@ -13,7 +14,8 @@ if (typeof AudioContext !== 'undefined') {
       for (let i = 0; i < newLength; i++) {
         // loop the buffer around to prevent
         let position = (sampleOffset + i * Math.abs(speed)) % oldData.length;
-        if (speed < 1) {
+        // only reverse on negative speed
+        if (speed < 0) {
           position = position * -1;
         }
 
