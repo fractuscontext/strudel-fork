@@ -36,10 +36,17 @@ function createClock(
     if (phase === 0) {
       phase = t + minLatency;
     }
+    // fell behind (main thread blocked): jump to now and report how far behind
+    let behind = 0;
+    if (phase < t) {
+      behind = t + minLatency - phase;
+      phase = t + minLatency;
+    }
     // callback as long as we're inside the lookahead
     while (phase < lookahead) {
       phase = round ? Math.round(phase * precision) / precision : phase;
-      callback(phase, duration, tick, t); // callback has to skip / handle phase < t!
+      callback(phase, duration, tick, t, behind); // callback has to skip / handle phase < t!
+      behind = 0;
       phase += duration; // increment phase by duration
       tick++;
     }
