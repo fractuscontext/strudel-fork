@@ -7,6 +7,7 @@ This program is free software: you can redistribute it and/or modify it under th
 import * as krill from './krill-parser.js';
 import * as strudel from '@strudel/pattern';
 import { Fraction, lcm } from '@strudel/pattern';
+import { runtimeLocator } from './runtime-locations.mjs';
 
 const randOffset = 0.0003;
 
@@ -80,11 +81,12 @@ const applyOptions = (parent, enter) => (pat, i) => {
  * @param {string} code
  * @param {Function} onEnter
  * @param {number} [offset=0]
+ * @param {Function} [locate] maps a leaf range inside the string to the code (runtime strings), see runtime-locations.mjs
  * @returns {Pattern}
  */
-export function patternifyAST(ast, code, onEnter, offset = 0) {
+export function patternifyAST(ast, code, onEnter, offset = 0, locate) {
   onEnter?.(ast);
-  const enter = (node) => patternifyAST(node, code, onEnter, offset);
+  const enter = (node) => patternifyAST(node, code, onEnter, offset, locate);
   switch (ast.type_) {
     case 'pattern': {
       // resolveReplications(ast);
@@ -173,6 +175,12 @@ export function patternifyAST(ast, code, onEnter, offset = 0) {
       if (offset === -1) {
         // skip location handling (used when getting leaves to avoid confusion)
         return strudel.pure(value);
+      }
+      if (locate) {
+        // a string built at runtime: only a location traced back to the code is usable
+        const [from, to] = getLeafLocation(code, ast, -1); // -1: without the opening quote
+        const loc = locate(from, to);
+        return loc ? strudel.pure(value).withLoc(...loc) : strudel.pure(value);
       }
       const [from, to] = getLeafLocation(code, ast, offset);
       return strudel.pure(value).withLoc(from, to);
@@ -279,7 +287,7 @@ export const mini = (...strings) => {
   const pats = strings.map((str) => {
     const code = `"${str}"`;
     const ast = mini2ast(code);
-    return patternifyAST(ast, code);
+    return patternifyAST(ast, code, null, 0, runtimeLocator(str));
   });
   return strudel.sequence(...pats);
 };
