@@ -13,6 +13,7 @@ import { logger } from './logger.mjs';
 
 const bufferCache = {}; // string: Promise<ArrayBuffer>
 const loadCache = {}; // string: Promise<ArrayBuffer>
+const reversedBuffers = new WeakMap(); // AudioBuffer -> its reversed copy
 
 export const getCachedBuffer = (url) => bufferCache[url];
 
@@ -80,8 +81,11 @@ export const getSampleBuffer = async (hapValue, bank, resolveUrl) => {
 export const getSampleBufferSource = async (hapValue, bank, resolveUrl) => {
   let { buffer, playbackRate } = await getSampleBuffer(hapValue, bank, resolveUrl);
   if (hapValue.speed < 0) {
-    // should this be cached?
-    buffer = reverseBuffer(buffer);
+    // reverse once, not on every note
+    if (!reversedBuffers.has(buffer)) {
+      reversedBuffers.set(buffer, reverseBuffer(buffer));
+    }
+    buffer = reversedBuffers.get(buffer);
   }
   const ac = getAudioContext();
   const bufferSource = ac.createBufferSource();
@@ -130,9 +134,10 @@ export const loadBuffer = (url, ac, s, n = 0) => {
 
 export function reverseBuffer(buffer) {
   const ac = getAudioContext();
-  const reversed = ac.createBuffer(buffer.numberOfChannels, buffer.length, ac.sampleRate);
+  const reversed = ac.createBuffer(buffer.numberOfChannels, buffer.length, buffer.sampleRate);
   for (let channel = 0; channel < buffer.numberOfChannels; channel++) {
-    reversed.copyToChannel(buffer.getChannelData(channel).slice().reverse(), channel, channel);
+    // start at 0, don't offset by channel
+    reversed.copyToChannel(buffer.getChannelData(channel).slice().reverse(), channel, 0);
   }
   return reversed;
 }
