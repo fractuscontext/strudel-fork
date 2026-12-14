@@ -34,19 +34,20 @@ async function loadFont(name) {
   return loadCache[name];
 }
 
-export async function getFontBufferSource(name, value, ac) {
+function valueToFontMidi(value) {
   let { note = 'c3', freq } = value;
-  let midi;
   if (freq) {
-    midi = freqToMidi(freq);
+    return freqToMidi(freq);
   } else if (typeof note === 'string') {
-    midi = noteToMidi(note);
+    return noteToMidi(note);
   } else if (typeof note === 'number') {
-    midi = note;
-  } else {
-    throw new Error(`unexpected "note" type "${typeof note}"`);
+    return note;
   }
+  throw new Error(`unexpected "note" type "${typeof note}"`);
+}
 
+export async function getFontBufferSource(name, value, ac) {
+  const midi = valueToFontMidi(value);
   const { buffer, zone } = await getFontPitch(name, midi, ac);
   const src = ac.createBufferSource();
   src.buffer = buffer;
@@ -179,6 +180,8 @@ export function registerSoundfonts() {
         return { node, stop, nodes: { source: [bufferSource], ...vibratoHandle?.nodes } };
       },
       { type: 'soundfont', prebake: true, fonts },
+      // preload
+      (value) => getFontPitch(fonts[getSoundIndex(value.n, fonts.length)], valueToFontMidi(value), getAudioContext()),
     );
   });
 }

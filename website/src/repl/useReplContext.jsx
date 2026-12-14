@@ -11,6 +11,7 @@ import {
   getAudioContextCurrentTime,
   renderPatternAudio,
   webaudioOutput,
+  webaudioPreload,
   resetGlobalEffects,
   resetLoadedSounds,
   initAudioOnFirstClick,
@@ -69,6 +70,7 @@ export function useReplContext() {
   const { isSyncEnabled, audioEngineTarget, prebakeScript, includePrebakeScriptInShare } = useSettings();
   const shouldUseWebaudio = audioEngineTarget !== audioEngineTargets.osc;
   const onSchedule = shouldUseWebaudio ? webaudioOutput : superdirtOutput;
+  const onPreload = shouldUseWebaudio ? webaudioPreload : undefined;
   const getTime = shouldUseWebaudio ? getAudioContextCurrentTime : getPerformanceTimeSeconds;
   const init = useCallback(() => {
     setActivePattern(getViewingPatternData().id);
@@ -77,6 +79,7 @@ export function useReplContext() {
     const editor = new StrudelMirror({
       sync: isSyncEnabled,
       onSchedule,
+      onPreload,
       getTime,
       setInterval,
       clearInterval,

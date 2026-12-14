@@ -397,11 +397,16 @@ export async function onTriggerSample(t, value, onended, bank, resolveUrl) {
 }
 
 function registerSample(key, bank, params) {
-  registerSound(key, (t, hapValue, onended) => onTriggerSample(t, hapValue, onended, bank), {
-    type: 'sample',
-    samples: bank,
-    ...params,
-  });
+  registerSound(
+    key,
+    (t, hapValue, onended) => onTriggerSample(t, hapValue, onended, bank),
+    {
+      type: 'sample',
+      samples: bank,
+      ...params,
+    },
+    (hapValue) => getSampleBuffer(hapValue, bank), // preload
+  );
 }
 
 export function registerSampleSource(key, bank, params) {
