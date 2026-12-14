@@ -2,6 +2,7 @@ import { Code } from '@src/repl/components/Code';
 import Loader from '@src/repl/components/Loader';
 import { BottomPanel, MainPanel, RightPanel } from '@src/repl/components/panel/Panel';
 import UserFacingErrorMessage from '@src/repl/components/UserFacingErrorMessage';
+import { SeekBar } from '@src/repl/components/SeekBar';
 import { useSettings } from '@src/settings.mjs';
 
 // type Props = {
@@ -26,6 +27,7 @@ export default function ReplEditor(Props) {
           {!isZen && panelPosition === 'right' && <RightPanel context={context} docs={docs} />}
         </div>
       </div>
+      <SeekBar context={context} />
       <UserFacingErrorMessage error={error} />
       {!isZen && panelPosition === 'bottom' && <BottomPanel context={context} docs={docs} />}
       {/* <MainPanel context={context} isEmbedded={isEmbedded} className="block sm:hidden" /> */}

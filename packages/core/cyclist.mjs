@@ -236,6 +236,13 @@ export class Cyclist {
     this.lastEnd = 0;
     this.setStarted(false);
   }
+  // jump to a cycle: the next tick re-anchors the checkpoint there (works while stopped too)
+  seek(cycle) {
+    this.lastBegin = cycle;
+    this.lastEnd = cycle;
+    this.num_ticks_since_checkpoint = 0;
+    this.preloadedUntil = cycle; // the next tick preloads from the new position
+  }
   async setPattern(pat, autostart = false) {
     const version = ++this.patternVersion;
     if (this.started && this.onPreload) {
