@@ -11,6 +11,7 @@ import { uniqsortr, pairs, removeUndefineds } from './util.mjs';
 import { Pattern } from './pattern.mjs';
 import { reify, gap, silence, nothing } from './atoms.mjs';
 import { register } from './register.mjs';
+import { errorLogger } from './logger.mjs';
 import { fastcat, slowcat, stack, sequence } from './composers.mjs';
 import { late, early } from './time-structure.mjs';
 
@@ -194,15 +195,61 @@ export function stepcat(...timepats) {
   const total = timepats.map((a) => a[0]).reduce((a, b) => a.add(b), Fraction(0));
   let begin = Fraction(0);
   const pats = [];
+  const bounds = [];
   for (const [time, pat] of timepats) {
     if (Fraction(time).eq(0)) {
       continue;
     }
     const end = begin.add(time);
     pats.push(reify(pat)._compress(begin.div(total), end.div(total)));
+    bounds.push([begin.div(total).valueOf(), end.div(total).valueOf()]);
     begin = end;
   }
-  const result = stack(...pats);
+  if (pats.length < 16) {
+    const result = stack(...pats);
+    result._steps = total;
+    return result;
+  }
+
+  const margin = 1e-9;
+
+  const queryStep = (pat, state) => {
+    if (state.controls.propagateExceptions) {
+      return pat.query(state);
+    }
+    try {
+      return pat.query(state);
+    } catch (e) {
+      errorLogger(e);
+      return [];
+    }
+  };
+
+  const query = (state) =>
+    state.span.spanCycles.flatMap((span) => {
+      const cycle = span.begin.sam();
+      const from = span.begin.sub(cycle).valueOf() - margin;
+      const to = span.end.sub(cycle).valueOf() + margin;
+
+      let low = 0;
+      let high = pats.length;
+      while (low < high) {
+        const mid = (low + high) >> 1;
+        if (bounds[mid][1] < from) {
+          low = mid + 1;
+        } else {
+          high = mid;
+        }
+      }
+
+      const spanState = state.setSpan(span);
+      const events = [];
+      for (let i = low; i < pats.length && bounds[i][0] <= to; i++) {
+        events.push(...queryStep(pats[i], spanState));
+      }
+      return events;
+    });
+  const result = new Pattern(query);
   result._steps = total;
   return result;
 }
