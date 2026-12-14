@@ -141,17 +141,16 @@ async function getBuffer(zone, audioContext) {
       }
       float32Array[i] = n / 65536.0;
     }
+    return zone.buffer;
   } else if (zone.file) {
-    const datalen = zone.file.length;
-    const arraybuffer = new ArrayBuffer(datalen);
-    const view = new Uint8Array(arraybuffer);
     const decoded = atob(zone.file);
-    let b;
+    // size to the decoded bytes, not the base64 length
+    const view = new Uint8Array(decoded.length);
     for (let i = 0; i < decoded.length; i++) {
-      b = decoded.charCodeAt(i);
-      view[i] = b;
+      view[i] = decoded.charCodeAt(i);
     }
-    return new Promise((resolve) => audioContext.decodeAudioData(arraybuffer, resolve));
+    // reject, so a decode error doesn't hang
+    return new Promise((resolve, reject) => audioContext.decodeAudioData(view.buffer, resolve, reject));
   }
   return undefined;
 }
