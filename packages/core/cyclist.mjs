@@ -43,7 +43,12 @@ export class Cyclist {
     this.clock = createClock(
       getTime,
       // called slightly before each cycle
-      (phase, duration, _, t) => {
+      (phase, duration, _, t, behind = 0) => {
+        if (behind > 0 && this.started) {
+          // main thread was blocked: resume where we stopped instead of skipping ahead
+          logger(`[cyclist] blocked for ${behind.toFixed(2)}s, resuming where it stopped`);
+          this.num_ticks_since_checkpoint = 0;
+        }
         if (this.num_ticks_since_checkpoint === 0) {
           this.checkpoint = {
             cycles: this.lastEnd,
